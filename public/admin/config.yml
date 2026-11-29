@@ -148,6 +148,14 @@ collections:
           - { name: logo_biskupije, label: Logo biskupije (podnožje), widget: image, required: false }
           - { name: poveznica_biskupije, label: Poveznica na stranicu biskupije, widget: string, required: false }
           - { name: opis, label: Pozdravni tekst na naslovnici, widget: text, required: false }
+          - name: slika_naslovnice
+            label: Slika na vrhu naslovnice
+            widget: image
+            required: false
+            media_folder: /src/assets/naslovnica
+            public_folder: /src/assets/naslovnica
+            hint: 'Fotografija iza naslova na naslovnici. Najbolje vodoravna (položena), barem 1600 px široka. Stranica je sama smanji i zatamni da tekst bude čitljiv. Ako je prazno, naslovnica je bez slike.'
+          - { name: slika_naslovnice_opis, label: Kratki opis slike (za slabovidne), widget: string, required: false, hint: 'Npr. Glavni oltar župne crkve u Sunji' }
           - name: raspored_misa
             label: Raspored svetih misa
             label_singular: Redak rasporeda
