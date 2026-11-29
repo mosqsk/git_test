@@ -18,6 +18,8 @@ const postavke = defineCollection({
     logo_biskupije: opcionalniTekst,
     poveznica_biskupije: opcionalniTekst,
     opis: opcionalniTekst,
+    slika_naslovnice: opcionalniTekst,
+    slika_naslovnice_opis: opcionalniTekst,
     adresa: z.object({
       ulica: z.string(),
       mjesto: z.string(),
