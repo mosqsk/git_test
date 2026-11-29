@@ -177,6 +177,29 @@ const crkve = defineCollection({
   }),
 });
 
+/** Župne preporuke: kartice s poveznicama na dnu naslovnice (jedna datoteka, uređuje se u /admin). */
+const preporuke = defineCollection({
+  loader: glob({ pattern: '*.{yml,yaml}', base: './src/content/preporuke' }),
+  schema: z.object({
+    naslov: z.string().optional().nullable().transform((v) => v || 'Župne preporuke'),
+    uvod: opcionalniTekst,
+    prikazi: z.boolean().default(true),
+    stavke: z
+      .array(
+        z.object({
+          naziv: z.string(),
+          opis: opcionalniTekst,
+          poveznica: z.string(),
+          slika: opcionalniTekst,
+          boja: z.enum(['bordo', 'zlatna', 'plava', 'zelena']).nullable().optional().transform((v) => v ?? 'bordo'),
+        }),
+      )
+      .nullable()
+      .optional()
+      .transform((v) => v ?? []),
+  }),
+});
+
 /** Prijavnice za sakramente (mrežni obrazac). Polja i kategorije uređuju se u /admin. */
 const VRSTE_POLJA = ['tekst', 'dugi_tekst', 'email', 'telefon', 'datum', 'broj', 'izbor', 'jedan_od', 'kvacica', 'datoteka'] as const;
 const prijavnice = defineCollection({
@@ -219,4 +242,4 @@ const prijavnice = defineCollection({
   }),
 });
 
-export const collections = { prijavnice, crkve, postavke, obavijesti, listici, dogadaji, sakramenti, zajednice, svecenici, stranice };
+export const collections = { preporuke, prijavnice, crkve, postavke, obavijesti, listici, dogadaji, sakramenti, zajednice, svecenici, stranice };

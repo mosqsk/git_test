@@ -373,6 +373,41 @@ collections:
       - { name: slika, label: Fotografija, widget: image, required: false }
       - { name: napomena, label: Napomena, widget: string, required: false }
 
+  # ---------------------------------------------------------------- PREPORUKE
+  - name: preporuke
+    label: Župne preporuke
+    description: Kartice s poveznicama na korisne stranice, na dnu naslovnice. Kartice možete dodavati, brisati i povlačenjem mijenjati im redoslijed.
+    icon: link
+    files:
+      - name: preporuke
+        label: Župne preporuke (naslovnica)
+        file: src/content/preporuke/preporuke.yml
+        fields:
+          - { name: prikazi, label: Prikaži na naslovnici, widget: boolean, default: true, hint: 'Isključite da sakrijete cijeli odjeljak bez brisanja kartica.' }
+          - { name: naslov, label: Naslov odjeljka, widget: string, default: Župne preporuke }
+          - { name: uvod, label: Uvodna rečenica, widget: text, required: false }
+          - name: stavke
+            label: Preporučene stranice
+            label_singular: Preporuka
+            widget: list
+            required: false
+            summary: '{{fields.naziv}}'
+            hint: 'Redoslijed na stranici jednak je redoslijedu ovdje. Povucite karticu da je premjestite.'
+            fields:
+              - { name: naziv, label: Naziv, widget: string }
+              - { name: opis, label: Kratki opis, widget: text, required: false, hint: 'Jedna ili dvije rečenice.' }
+              - { name: poveznica, label: Poveznica (adresa stranice), widget: string, hint: 'Cijela adresa, npr. https://www.vatican.va/' }
+              - { name: slika, label: Slika ili logo, widget: image, required: false, hint: 'Neobavezno. Najbolje vodoravna slika (otprilike 3:2). Bez slike prikazuje se obojena pozadina s nazivom stranice.' }
+              - name: boja
+                label: Boja pozadine (kad nema slike)
+                widget: select
+                default: bordo
+                options:
+                  - { label: Bordo, value: bordo }
+                  - { label: Zlatna, value: zlatna }
+                  - { label: Plava, value: plava }
+                  - { label: Zelena, value: zelena }
+
   # ---------------------------------------------------------------- STRANICE
   - name: stranice
     label: Stranice
