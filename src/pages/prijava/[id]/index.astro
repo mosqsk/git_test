@@ -69,7 +69,7 @@ const autocomplete: Record<string, string> = { email: 'email', telefon: 'tel' };
                 const pomoc = f.pomoc ? <p id={pomocId} class="mt-1 text-[0.92rem] text-siva">{f.pomoc}</p> : null;
                 if (f.vrsta === 'kvacica') return (
                   <div class={`${sirina}`} {...uvjet}>
-                    <label class="flex cursor-pointer items-start gap-3 rounded-xl bg-zlatna-blijeda p-4">
+                    <label for={f.htmlId} class="flex cursor-pointer items-start gap-3 rounded-xl bg-zlatna-blijeda p-4">
                       <input type="checkbox" name={f.ime} id={f.htmlId} value="Da" required={f.obavezno} aria-describedby={pomocId} class="mt-1 h-5 w-5 shrink-0 accent-[var(--color-akcent)]" />
                       <span>{f.oznaka}{zvjezdica}</span>
                     </label>
