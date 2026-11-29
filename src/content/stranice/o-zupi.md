@@ -1,5 +1,5 @@
 ---
-naslov: O župi i
+naslov: O župi
 uvod: Župa svete Marije Magdalene u Sunji spominje se već 1334. godine. Danas okuplja oko 3.174 vjernika u 21 naselju.
 zastitnik: Sveta Marija Magdalena
 dan_proslave: 22. srpnja
