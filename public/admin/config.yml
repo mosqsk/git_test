@@ -84,6 +84,13 @@ collections:
       - { name: liturgijski_naslov, label: Liturgijski naziv nedjelje, widget: string, required: false, hint: 'Npr. Druga nedjelja došašća' }
       - { name: tjedan_od, label: Tjedan od (nedjelja), widget: datetime, time_format: false, format: YYYY-MM-DD }
       - { name: tjedan_do, label: Tjedan do, widget: datetime, time_format: false, format: YYYY-MM-DD }
+      - { name: broj, label: Broj listića (za tisak), widget: number, value_type: int, required: false, hint: 'Npr. 12. Ispisuje se na naslovnici.' }
+      - { name: citat, label: Redak iz Svetog pisma (naslovnica), widget: text, required: false, hint: 'Kratka misao za naslovnicu tiskanog listića' }
+      - { name: citat_izvor, label: Izvor retka, widget: string, required: false, hint: 'Npr. Mk 13,35' }
+      - { name: evandjelje, label: Nedjeljno evanđelje, widget: string, required: false, hint: 'Npr. Mk 13,33–37' }
+      - { name: razmatanje_naslov, label: Naslov razmatanja, widget: string, required: false }
+      - { name: razmatanje, label: Razmatanje uz evanđelje, widget: markdown, required: false, hint: 'Druga stranica tiskanog listića. Oko 250 riječi stane na jednu stranicu.' }
+      - { name: molitva, label: Molitva (neobavezno), widget: text, required: false, hint: 'Kratka molitva ispod razmatanja. Svaki redak u novi red.' }
       - name: nakane
         label: Misne nakane
         label_singular: Nakana

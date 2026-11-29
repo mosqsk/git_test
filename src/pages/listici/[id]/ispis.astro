@@ -1,0 +1,233 @@
+---
+// Tiskani župni listić (A5, preklopljen A4). Sadržaj dolazi iz CMS-a: Tjedni listići + Postavke župe.
+import '@fontsource-variable/lora';
+import '@fontsource-variable/lora/wght-italic.css';
+import '@fontsource-variable/source-sans-3';
+import { getCollection, getEntry, render } from 'astro:content';
+import QRCode from 'qrcode';
+import ObrisCrkve from '../../../components/ObrisCrkve.astro';
+import { listici, postavke, ibanRazmak } from '../../../lib/sadrzaj';
+import { datumDugi, datumKratki, danUTjednu, danIMjesec, isoDan, velikoSlovo } from '../../../lib/datum';
+
+export async function getStaticPaths() {
+  const svi = await listici();
+  return svi.map((l) => ({ params: { id: l.id }, props: { l } }));
+}
+const { l } = Astro.props;
+const p = await postavke();
+const oZupi = await getEntry('stranice', 'o-zupi');
+const svecenik = (await getCollection('svecenici')).find((s) => s.data.sadasnji);
+const { Content } = await render(l);
+const d = l.data;
+const naslovNedjelje = d.liturgijski_naslov || d.naslov;
+const mjesto = p.adresa.mjesto;
+
+const qr = (put: string) =>
+  QRCode.toString(new URL(put, Astro.site).href, {
+    type: 'svg',
+    errorCorrectionLevel: 'M',
+    margin: 0,
+    color: { dark: '#2a2522', light: '#0000' },
+  });
+const [qrListic, qrOZupi, qrKalendar, qrSakramenti, qrDar] = await Promise.all([
+  qr(`/listici/${l.id}/`),
+  qr('/o-zupi/'),
+  qr('/kalendar/'),
+  qr('/sakramenti/'),
+  qr('/kontakt/#donacije'),
+]);
+
+const minute = (v: string) => { const [h, m = '0'] = v.split(/[:.]/); return Number(h) * 60 + Number(m); };
+const poDanima = new Map<string, typeof d.nakane>();
+for (const n of [...d.nakane].sort((a, b) => a.datum.valueOf() - b.datum.valueOf() || minute(a.vrijeme) - minute(b.vrijeme))) {
+  const k = isoDan(n.datum);
+  poDanima.set(k, [...(poDanima.get(k) ?? []), n]);
+}
+const molitvaRedci = d.molitva.split('\n').map((r) => r.trim()).filter(Boolean);
+const razmatanjeOdlomci = d.razmatanje.split(/\n\s*\n/).map((r) => r.replace(/\s+/g, ' ').trim()).filter(Boolean);
+const podnozje = `Župni listić · ${mjesto}${d.broj ? ` · br. ${d.broj}` : ''}`;
+---
+<!doctype html>
+<html lang="hr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>{`Župni listić${d.broj ? ` br. ${d.broj}` : ''} · ${naslovNedjelje} · ${p.kratki_naziv}`}</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <Fragment set:html={`<style>@page { @bottom-left { content: ${JSON.stringify(podnozje)}; } }</style>`} />
+    <style is:global>
+      @page {
+        size: 148mm 210mm; margin: 10mm 12mm 14mm;
+        @bottom-left { font: 6.6pt 'Source Sans 3 Variable', sans-serif; color: #8a817a; vertical-align: top; padding-top: 3mm; }
+        @bottom-right { content: counter(page); font: 6.6pt 'Source Sans 3 Variable', sans-serif; color: #8a817a; vertical-align: top; padding-top: 3mm; }
+      }
+      :root { --bordo: #7a1f2b; --zlatna: #a5822f; --tinta: #2a2522; --siva: #6d645d; --papir: #f6f0e6; --crta: #e4dccf; }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html { background: #8d8781; }
+      body { font-family: 'Source Sans 3 Variable', sans-serif; color: var(--tinta); font-size: 9.6pt; line-height: 1.42; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .alati { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; justify-content: center; padding: 12px 16px; background: #2a2522; color: #fff; font-size: 15px; line-height: 1.4; }
+      .alati a { color: #fff; }
+      .alati button { font: inherit; font-weight: 700; background: var(--bordo); color: #fff; border: 0; border-radius: 10px; padding: 10px 18px; cursor: pointer; }
+      .alati small { color: #d9d1c7; max-width: 52ch; }
+      .stranica { width: 148mm; min-height: 210mm; margin: 8mm auto; padding: 10mm 12mm 14mm; background: #fff; box-shadow: 0 2px 14px rgb(0 0 0 / .25); display: flex; flex-direction: column; position: relative; }
+      .stranica.fiksna { height: 210mm; overflow: hidden; }
+      .podnozje-ekran { position: absolute; left: 12mm; right: 12mm; bottom: 6mm; display: flex; justify-content: space-between; font-size: 6.6pt; color: #8a817a; border-top: .4pt solid #d8cfc2; padding-top: 1.2mm; }
+      @media print {
+        html { background: #fff; }
+        .alati, .podnozje-ekran { display: none !important; }
+        .stranica { width: auto; min-height: 0; margin: 0; padding: 0; box-shadow: none; break-after: page; }
+        .stranica.fiksna { height: 186mm; }
+        .stranica:last-child { break-after: auto; }
+      }
+      .zag { display: flex; justify-content: space-between; gap: 4mm; font-size: 6.8pt; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--bordo); border-bottom: .6pt solid var(--zlatna); padding-bottom: 1.6mm; }
+      .zag span:last-child { color: var(--zlatna); text-align: right; }
+      h1, h2, h3 { font-family: 'Lora Variable', serif; font-weight: 600; color: var(--tinta); }
+      h2 { font-size: 19pt; line-height: 1.1; margin: 4mm 0 1.5mm; }
+      h2.manji { font-size: 15pt; margin-top: 4mm; }
+      .nad { font-size: 7pt; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--zlatna); margin-bottom: 2mm; }
+      p { margin-bottom: 2.4mm; text-align: justify; hyphens: auto; }
+      svg { flex: none; }
+      .qr svg { display: block; width: 100%; height: 100%; }
+      /* naslovnica */
+      .nasl { text-align: center; }
+      .nasl h1 { font-size: 34pt; font-weight: 500; margin-top: 5mm; line-height: 1; }
+      .nasl .crkva { width: 64mm; margin: 4mm auto 0; color: var(--bordo); }
+      .nasl .lit { font-family: 'Lora Variable', serif; font-size: 17pt; font-weight: 600; color: var(--bordo); text-transform: uppercase; letter-spacing: .06em; margin-top: 3mm; line-height: 1.15; text-wrap: balance; }
+      .nasl .dat { font-size: 8.4pt; color: var(--siva); margin-top: 1.2mm; letter-spacing: .04em; }
+      .citat { margin-top: auto; display: flex; gap: 4mm; align-items: center; border-top: .6pt solid var(--zlatna); padding-top: 3.5mm; }
+      .citat blockquote { font-family: 'Lora Variable', serif; font-style: italic; font-size: 11.2pt; line-height: 1.35; flex: 1; }
+      .citat cite { display: block; font-family: 'Source Sans 3 Variable', sans-serif; font-style: normal; font-size: 7.4pt; color: var(--zlatna); font-weight: 700; letter-spacing: .1em; margin-top: 1mm; text-transform: uppercase; }
+      .citat .mq { text-align: center; font-size: 6.6pt; line-height: 1.2; color: var(--siva); width: 20mm; margin-left: auto; }
+      .citat .mq .qr { width: 17mm; height: 17mm; margin: 0 auto 1mm; }
+      /* razmatanje */
+      .rijec p { font-size: 10.6pt; line-height: 1.5; }
+      .uvod { font-family: 'Lora Variable', serif; font-style: italic; color: #5d554f; margin-bottom: 3mm; font-size: 9.4pt; }
+      .molitva { margin: 3mm 0 4mm; text-align: center; font-family: 'Lora Variable', serif; font-style: italic; font-size: 10pt; line-height: 1.5; color: #4d4540; break-inside: avoid; }
+      .molitva b { display: block; font-style: normal; font-family: 'Source Sans 3 Variable', sans-serif; font-size: 7pt; letter-spacing: .16em; text-transform: uppercase; color: var(--zlatna); margin-bottom: 1mm; }
+      .okvir { margin-top: auto; background: var(--papir); border-left: 2pt solid var(--zlatna); padding: 3mm 3.5mm; display: flex; gap: 3.5mm; align-items: center; break-inside: avoid; }
+      .okvir .qr { width: 18mm; height: 18mm; flex: none; }
+      .okvir p { font-size: 8.6pt; margin: 0; text-align: left; }
+      .okvir h3 { font-size: 10.5pt; margin-bottom: .8mm; }
+      /* obavijesti iz CMS-a */
+      .obavijesti { font-size: 9pt; }
+      .obavijesti h2, .obavijesti h3 { font-size: 10.6pt; margin: 2.6mm 0 .6mm; }
+      .obavijesti p { margin-bottom: 1.6mm; }
+      .obavijesti strong { color: var(--tinta); }
+      .obavijesti ul, .obavijesti ol { margin: 0 0 2mm 4.5mm; }
+      .obavijesti table { width: 100%; border-collapse: collapse; font-size: 8.4pt; margin: 1mm 0 2mm; }
+      .obavijesti th { text-align: left; font-size: 7pt; letter-spacing: .1em; text-transform: uppercase; color: var(--bordo); border-bottom: .6pt solid var(--zlatna); padding: .6mm 0; }
+      .obavijesti td { border-bottom: .4pt solid var(--crta); padding: .7mm 2mm .7mm 0; vertical-align: top; }
+      .obavijesti td:first-child { font-weight: 600; white-space: nowrap; }
+      .obavijesti a { color: inherit; text-decoration: none; }
+      /* nakane */
+      .nak { display: grid; grid-template-columns: 1fr 1fr; column-gap: 5mm; }
+      .dan { border-bottom: .4pt solid var(--crta); padding: 1.2mm 0; break-inside: avoid; }
+      .dan > b { display: block; font-size: 8.6pt; margin-bottom: .4mm; }
+      .dan p { margin: 0; font-size: 8.4pt; text-align: left; display: flex; }
+      .vr { flex: none; width: 10mm; font-weight: 700; color: var(--bordo); }
+      /* QR stranica */
+      .upute { display: flex; gap: 2.5mm; font-size: 8.2pt; margin-top: 1.5mm; color: #4d4540; }
+      .upute div { flex: 1; display: flex; gap: 1.5mm; }
+      .upute em { font-style: normal; font-family: 'Lora Variable', serif; font-weight: 700; color: #fff; background: var(--bordo); border-radius: 50%; width: 4.4mm; height: 4.4mm; flex: none; text-align: center; line-height: 4.4mm; font-size: 7.6pt; }
+      .qrmreza { display: grid; gap: 4mm; margin-top: 5mm; }
+      .qrk { display: flex; gap: 5mm; align-items: center; border: .5pt solid #e1d6c6; border-radius: 2mm; padding: 3.5mm; }
+      .qrk .qr { width: 27mm; height: 27mm; flex: none; }
+      .qrk b { display: block; font-family: 'Lora Variable', serif; font-size: 13pt; line-height: 1.15; }
+      .qrk span { display: block; font-size: 9pt; line-height: 1.3; color: var(--siva); margin-top: .6mm; }
+      .qrk .iban { font-family: ui-monospace, monospace; color: var(--tinta); font-weight: 700; letter-spacing: .02em; }
+      .qrk.dar { border: 1pt solid var(--zlatna); background: var(--papir); }
+      .ured { margin-top: auto; display: flex; gap: 4mm; align-items: center; border-top: .6pt solid var(--zlatna); padding-top: 3mm; font-size: 8.4pt; line-height: 1.45; }
+      .ured img { width: 15mm; flex: none; }
+      .ured b { font-family: 'Lora Variable', serif; font-size: 9.6pt; color: var(--bordo); }
+    </style>
+  </head>
+  <body>
+    <div class="alati">
+      <a href={`/listici/${l.id}/`}>← Natrag na listić</a>
+      <button type="button" onclick="window.print()">Ispiši listić</button>
+      <small>U prozoru za ispis odaberite papir <b>A5</b>, ili ispis <b>Brošura</b> na A4 ako ga pisač nudi. Isključite „Zaglavlja i podnožja”. Listić možete i spremiti kao PDF.</small>
+    </div>
+
+    <!-- 1. Naslovnica -->
+    <section class="stranica fiksna">
+      <div class="zag"><span>{p.kratki_naziv}</span><span>{mjesto}</span></div>
+      <div class="nasl">
+        <h1>Župni listić</h1>
+        <div class="crkva"><ObrisCrkve /></div>
+        <div class="lit">{naslovNedjelje}</div>
+        <div class="dat">{datumDugi(d.tjedan_od)}{d.broj ? ` · Broj ${d.broj}` : ''}</div>
+      </div>
+      <div class="citat">
+        {d.citat && <blockquote>„{d.citat}”{d.citat_izvor && <cite>{d.citat_izvor}</cite>}</blockquote>}
+        <div class="mq"><div class="qr" set:html={qrListic} />Ovaj listić<br />na mobitelu</div>
+      </div>
+      <div class="podnozje-ekran"><span>{podnozje}</span><span>1</span></div>
+    </section>
+
+    <!-- 2. Razmatanje -->
+    {(razmatanjeOdlomci.length > 0 || molitvaRedci.length > 0) && (
+      <section class="stranica">
+        <div class="zag"><span>Nedjeljna riječ</span><span>{d.evandjelje}</span></div>
+        {d.razmatanje_naslov && <h2>{d.razmatanje_naslov}</h2>}
+        {d.evandjelje && <div class="uvod">Misao uz nedjeljno evanđelje</div>}
+        <div class="rijec">{razmatanjeOdlomci.map((o) => <p>{o}</p>)}</div>
+        {molitvaRedci.length > 0 && (
+          <div class="molitva"><b>Pomolimo se</b>{molitvaRedci.map((r, i) => <>{i > 0 && <br />}{r}</>)}</div>
+        )}
+        <div class="okvir">
+          <div class="qr" set:html={qrOZupi} />
+          <div><h3>Naša župa</h3><p>{oZupi?.data.uvod ?? ''} Skenirajte i pročitajte povijest župe te pogledajte crkve i kapele.</p></div>
+        </div>
+      </section>
+    )}
+
+    <!-- 3. Obavijesti i nakane -->
+    <section class="stranica">
+      <div class="zag"><span>Život župe</span><span>{datumKratki(d.tjedan_od)} – {datumKratki(d.tjedan_do)}</span></div>
+      {l.body?.trim() && (
+        <>
+          <h2>Župne obavijesti</h2>
+          <div class="obavijesti"><Content /></div>
+        </>
+      )}
+      {poDanima.size > 0 && (
+        <>
+          <h2 class="manji">Mise i nakane</h2>
+          <div class="nak">
+            {[...poDanima].map(([, lista]) => (
+              <div class="dan">
+                <b>{velikoSlovo(danUTjednu(lista[0].datum))}, {danIMjesec(lista[0].datum)}</b>
+                {lista.map((n) => <p><span class="vr">{n.vrijeme}</span><span>{n.nakana}</span></p>)}
+              </div>
+            ))}
+          </div>
+        </>
+      )}
+    </section>
+
+    <!-- 4. Župa na mreži -->
+    <section class="stranica fiksna">
+      <div class="zag"><span>Župa na mreži</span><span>Skenirajte i pronađite</span></div>
+      <h2>Pronađite brzo mobitelom</h2>
+      <p style="font-size:9.2pt;text-align:left;margin-bottom:1mm">Svaki kvadratić vodi ravno na dio župne stranice. Tamo je uvijek najnoviji raspored, a sve promjene vidite odmah.</p>
+      <div class="upute"><div><em>1</em>Otvorite kameru na mobitelu.</div><div><em>2</em>Usmjerite je na kvadratić.</div><div><em>3</em>Dodirnite poveznicu koja se pojavi.</div></div>
+      <div class="qrmreza">
+        <div class="qrk"><div class="qr" set:html={qrKalendar} /><div><b>Kalendar</b><span>Sve mise, događaji i blagdani u župi i filijalama. Kalendar možete dodati i u svoj mobitel.</span></div></div>
+        <div class="qrk"><div class="qr" set:html={qrSakramenti} /><div><b>Sakramenti</b><span>Krštenje, prva pričest, krizma, vjenčanje i bolesničko pomazanje: kako se prijaviti i koji su dokumenti potrebni.</span></div></div>
+        <div class="qrk dar"><div class="qr" set:html={qrDar} /><div><b>Dar za župu</b>
+          <span>{p.iban ? <>IBAN <span class="iban" style="display:inline">{ibanRazmak(p.iban)}</span>. </> : 'IBAN i uplata mobilnim bankarstvom. '}Hvala vam na svakom daru kojim podupirete život naše župe!</span></div></div>
+      </div>
+      <div class="ured">
+        <img src={p.logo || '/logo/zupa-znak.svg'} alt="" />
+        <div>
+          <b>Župni ured {mjesto}</b><br />
+          {p.adresa.ulica}, {p.adresa.postanski_broj} {mjesto}{p.telefon && ` · tel. ${p.telefon}`}<br />
+          {[p.email, new URL(Astro.site!).host].filter(Boolean).join(' · ')}<br />
+          <span style="color:var(--siva)">Izdaje {p.naziv}.{svecenik && ` Odgovara ${svecenik.data.ime}, ${svecenik.data.sluzba}.`}</span>
+        </div>
+      </div>
+      <div class="podnozje-ekran"><span>{podnozje}</span><span></span></div>
+    </section>
+  </body>
+</html>
