@@ -39,17 +39,7 @@ raspored_misa:
       - pet
     vremena:
       - '06:00'
-    napomena: Kroz godinu. Četvrtkom nakon mise klanjanje pred Presvetim u 18:30. U došašću umjesto večernje mise slavimo zornice u 6:00.
-  - oznaka: Zornice u došašću (utorak – subota)
-    dani:
-      - uto
-      - sri
-      - cet
-      - pet
-      - sub
-    vremena:
-      - '6:00'
-    napomena: U došašću su zornice jedine mise radnim danom. Nakon svake zornice kratko klanjanje.
+    napomena: Nakon svake zornice kratko klanjanje.
 ispovijed:
   - kada: Svaki dan pola sata prije večernje mise
     napomena: ''
