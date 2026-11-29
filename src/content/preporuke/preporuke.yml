@@ -1,31 +1,34 @@
-# Župne preporuke – kartice na dnu naslovnice.
-# Uređuje se u /admin → Župne preporuke. Redoslijed kartica = redoslijed u popisu.
+prikazi: true
 naslov: Župne preporuke
 uvod: Nekoliko provjerenih mjesta na internetu gdje možete čitati, moliti i bolje upoznati Crkvu kojoj pripadamo.
-prikazi: true
 stavke:
   - naziv: Sveta Stolica
     opis: Službene stranice Svete Stolice. Riječi i dokumenti Svetoga Oca, uvijek iz prve ruke.
-    poveznica: https://www.vatican.va/content/vatican/hr.html
-    boja: zlatna
+    poveznica: https://www.vatican.va/content/vatican/en.html
     slika: ''
+    boja: zlatna
   - naziv: Sisačka biskupija
     opis: Vijesti, najave i pastoralni život naše biskupije, kojoj pripada i župa u Sunji.
     poveznica: https://biskupija-sisak.hr/
-    boja: bordo
     slika: ''
+    boja: bordo
   - naziv: Hrvatska biskupska konferencija
     opis: Poruke i dokumenti hrvatskih biskupa te liturgijski kalendar Crkve u Hrvatskoj.
     poveznica: https://hbk.hr/
-    boja: plava
     slika: ''
+    boja: plava
   - naziv: IKA – Informativna katolička agencija
     opis: Svakodnevne vijesti iz Crkve u Hrvatskoj i svijetu.
     poveznica: https://ika.hkm.hr/
-    boja: zelena
     slika: ''
+    boja: zelena
   - naziv: Bitno.net
     opis: Članci o vjeri, obitelji i duhovnosti, pisani za današnjeg čovjeka.
     poveznica: https://www.bitno.net/
-    boja: bordo
     slika: ''
+    boja: bordo
+  - naziv: Hrvatski institut za liturgijski pastoral
+    opis: Pomoć u svakodnevnom vjerničkom životu s naglaskom na liturgiju dana (čitanja) i molitvu časoslova.
+    poveznica: https://hilp.hr/
+    slika: ''
+    boja: zelena
