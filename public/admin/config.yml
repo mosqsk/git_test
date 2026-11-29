@@ -375,8 +375,8 @@ collections:
     fields:
       - { name: ime, label: Ime i titula, widget: string, hint: 'Npr. vlč. Ivan Horvat' }
       - { name: sluzba, label: Služba, widget: string, default: župnik }
-      - { name: od, label: Godina početka službe, widget: number, required: false }
-      - { name: do, label: Godina završetka službe, widget: number, required: false }
+      - { name: od, label: Godina početka službe, widget: string, required: false, hint: 'Samo godina, npr. 2022', pattern: ['^\d{4}$', 'Upišite godinu s četiri znamenke, npr. 2022'] }
+      - { name: do, label: Godina završetka službe, widget: string, required: false, hint: 'Samo godina, npr. 2022', pattern: ['^\d{4}$', 'Upišite godinu s četiri znamenke, npr. 2022'] }
       - { name: sadasnji, label: Sadašnji svećenik u župi, widget: boolean, default: false }
       - { name: slika, label: Fotografija, widget: image, required: false }
       - { name: napomena, label: Napomena, widget: string, required: false }
