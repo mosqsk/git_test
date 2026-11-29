@@ -22,10 +22,10 @@ const nadolazeci = svi.filter((e) => (e.data.kraj ?? e.data.pocetak).valueOf() >
 
 const brzePoveznice = [
   { href: '/sakramenti/', naslov: 'Sakramenti', opis: 'Krštenje, pričest, krizma, vjenčanje i potrebni dokumenti', ikona: 'dokument' },
-  { href: '/zajednice/', naslov: 'Zajednice', opis: 'Zborovi, ministranti, Caritas, vjeronauk', ikona: 'osobe' },
+  { href: '/zajednice/', naslov: 'Zajednice', opis: 'Biblijska skupina, klanjatelji, vjeronauk i krizmanici', ikona: 'osobe' },
   { href: '/kalendar/', naslov: 'Kalendar', opis: 'Sva događanja u župi na jednom mjestu', ikona: 'kalendar' },
   p.iban
-    ? { href: '/kontakt/#donacije', naslov: 'Donacije', opis: 'Podržite župu uplatom na račun', ikona: 'srce' }
+    ? { href: '/kontakt/#donacije', naslov: 'Dar za župu', opis: 'Skenirajte barkod u mobilnom bankarstvu', ikona: 'srce' }
     : { href: '/o-zupi/', naslov: 'O župi', opis: 'Povijest, crkva i zaštitnica župe', ikona: 'kriz' },
 ];
 ---

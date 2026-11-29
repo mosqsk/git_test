@@ -212,6 +212,8 @@ collections:
     fields:
       - { name: naziv, label: Naziv, widget: string }
       - { name: redoslijed, label: Redoslijed prikaza, widget: number, default: 10 }
+      - { name: citat, label: Citat iz Svetoga pisma, widget: text, required: false }
+      - { name: izvor_citata, label: 'Izvor citata (npr. Mt 28,19)', widget: string, required: false }
       - { name: kratko, label: Ukratko, widget: text, required: false }
       - { name: rok, label: Kada se prijaviti, widget: string, required: false }
       - { name: dokumenti, label: Potrebni dokumenti, label_singular: Dokument, widget: list, field: { name: dokument, label: Dokument, widget: string } }

@@ -18,7 +18,9 @@ const p = await postavke();
             {r.oznaka}
             <span class="danas-znak ml-2 hidden rounded-full bg-zlatna px-2 py-0.5 align-middle text-xs font-bold uppercase tracking-wide text-white">Danas</span>
           </p>
-          <p class="font-serif text-xl font-semibold tabular-nums text-akcent">{r.vremena.join(' · ')}</p>
+          {r.vremena.length > 0
+            ? <p class="font-serif text-xl font-semibold tabular-nums text-akcent">{r.vremena.join(' · ')}</p>
+            : <p class="text-[0.95rem] font-semibold text-siva">nema svete mise</p>}
         </div>
         {r.napomena && !kompaktno && <p class="mt-1 text-[0.95rem] text-siva">{r.napomena}</p>}
       </li>

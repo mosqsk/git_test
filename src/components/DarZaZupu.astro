@@ -1,0 +1,36 @@
+---
+import Ikona from './Ikona.astro';
+import { postavke, ibanRazmak } from '../lib/sadrzaj';
+import { hub3Svg } from '../lib/hub3';
+const p = await postavke();
+const a = p.adresa;
+const barkod = p.iban
+  ? hub3Svg({
+      iban: p.iban,
+      primatelj: p.primatelj || p.naziv,
+      ulica: a.ulica,
+      mjesto: [a.postanski_broj, a.mjesto].filter(Boolean).join(' '),
+      opis: 'Dar za župu',
+    })
+  : '';
+---
+{p.iban && (
+  <div id="donacije" class="kartica scroll-mt-28 border-t-2 border-t-zlatna bg-zlatna-blijeda/60">
+    <h2 class="text-4xl">Dar <em class="font-normal">za župu</em></h2>
+    <p class="mt-3 text-siva">Hvala vam što svojim darom podupirete život naše župe. Svaki dar, i najmanji, Bog vidi i blagoslivlja.</p>
+    <p class="mt-2 text-siva">U aplikaciji za mobilno bankarstvo skenirajte barkod i upišite iznos koji želite darovati.</p>
+    <div class="mt-5 inline-block max-w-full rounded-md bg-white p-3 [&_svg]:h-auto [&_svg]:w-full [&_svg]:max-w-[22rem]" role="img" aria-label="Barkod za uplatu dara župi" set:html={barkod} />
+    <dl class="mt-5 space-y-3">
+      <div>
+        <dt class="text-sm font-semibold uppercase tracking-[0.12em] text-siva">IBAN</dt>
+        <dd id="iban" class="mt-1 text-xl font-bold tracking-wide tabular-nums">{ibanRazmak(p.iban)}</dd>
+      </div>
+      {p.primatelj && <div><dt class="text-sm text-siva">Primatelj</dt><dd><span class="font-semibold">{p.primatelj}</span><br />{a.ulica}, {a.postanski_broj} {a.mjesto}</dd></div>}
+      <div><dt class="text-sm text-siva">Opis plaćanja</dt><dd>Dar za župu</dd></div>
+    </dl>
+    <button type="button" id="kopiraj-iban" data-iban={p.iban.replace(/\s+/g, '')} class="gumb mt-5 min-h-11 px-5 text-base">
+      <Ikona ime="kopiraj" /> <span>Kopiraj IBAN</span>
+    </button>
+    <p id="iban-poruka" class="mt-3 text-sm font-semibold text-akcent" role="status" aria-live="polite"></p>
+  </div>
+)}
