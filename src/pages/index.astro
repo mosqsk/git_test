@@ -42,7 +42,7 @@ const brzePoveznice = [
     {slikaUvoda ? (
       <>
         <Picture src={slikaUvoda} alt={p.slika_naslovnice_opis || ''} formats={['avif', 'webp']} widths={[...[640, 960, 1280, 1600, 2000].filter((w) => w < slikaUvoda.width), slikaUvoda.width]} sizes="100vw" loading="eager" fetchpriority="high"
-          class="absolute inset-0 h-full w-full object-cover object-[50%_35%]" />
+          class="absolute inset-0 h-full w-full object-cover object-[50%_40%]" />
         <div class="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(34,28,24,0.88)_0%,rgba(34,28,24,0.72)_45%,rgba(34,28,24,0.45)_100%)] max-lg:bg-[rgba(34,28,24,0.64)]" aria-hidden="true"></div>
         <div class="pointer-events-none absolute inset-x-0 bottom-0 h-1 bg-zlatna" aria-hidden="true"></div>
       </>
