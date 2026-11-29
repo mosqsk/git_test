@@ -140,13 +140,16 @@ const zajednice = defineCollection({
   }),
 });
 
+/** Godina kao broj; prazno polje iz CMS-a postaje null (ne 0). */
+const godina = z.preprocess((v) => (v === '' || v == null ? null : v), z.coerce.number().int().nullable()).optional();
+
 const svecenici = defineCollection({
   loader: glob({ pattern: '**/*.{yml,yaml}', base: './src/content/svecenici' }),
   schema: z.object({
     ime: z.string(),
     sluzba: z.string().default('župnik'),
-    od: z.coerce.number().optional().nullable(),
-    do: z.coerce.number().optional().nullable(),
+    od: godina,
+    do: godina,
     sadasnji: z.boolean().default(false),
     slika: opcionalniTekst,
     napomena: opcionalniTekst,
