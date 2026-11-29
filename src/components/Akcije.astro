@@ -1,11 +1,11 @@
 ---
 import Ikona from './Ikona.astro';
-interface Props { naslov: string }
-const { naslov } = Astro.props;
+interface Props { naslov: string; ispis?: boolean }
+const { naslov, ispis = true } = Astro.props;
 ---
 <div class="bez-ispisa flex flex-wrap gap-2" data-akcije>
   <button type="button" data-dijeli={naslov} class="gumb-obrub min-h-11 px-4 text-base"><Ikona ime="dijeli" /> Podijeli</button>
-  <button type="button" data-ispis class="gumb-obrub min-h-11 px-4 text-base"><Ikona ime="ispis" /> Ispiši</button>
+  {ispis && <button type="button" data-ispis class="gumb-obrub min-h-11 px-4 text-base"><Ikona ime="ispis" /> Ispiši</button>}
   <span data-poruka class="self-center text-sm text-siva" role="status" aria-live="polite"></span>
 </div>
 <script>

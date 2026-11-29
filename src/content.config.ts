@@ -74,6 +74,14 @@ const listici = defineCollection({
     tjedan_od: z.coerce.date(),
     tjedan_do: z.coerce.date(),
     liturgijski_naslov: opcionalniTekst,
+    // Polja za tiskani listić (/listici/<id>/ispis/); sva su neobavezna.
+    broj: z.coerce.number().optional().nullable(),
+    citat: opcionalniTekst,
+    citat_izvor: opcionalniTekst,
+    evandjelje: opcionalniTekst,
+    razmatanje_naslov: opcionalniTekst,
+    razmatanje: opcionalniTekst,
+    molitva: opcionalniTekst,
     nakane: z
       .array(
         z.object({
