@@ -18,8 +18,8 @@ const sadrzaji = await Promise.all(sakramenti.map(async (s) => ({ s, Content: (a
 
   <section class="omot py-10">
     <div class="grid gap-4">
-      {sadrzaji.map(({ s, Content }, i) => (
-        <details id={s.id} class="kartica group scroll-mt-28 p-0 open:shadow-md sm:p-0" open={i === 0}>
+      {sadrzaji.map(({ s, Content }) => (
+        <details id={s.id} class="kartica group scroll-mt-28 p-0 open:shadow-md sm:p-0">
           <summary class="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 sm:px-6 [&::-webkit-details-marker]:hidden">
             <span>
               <span class="block font-serif text-2xl font-semibold">{s.data.naziv}</span>
