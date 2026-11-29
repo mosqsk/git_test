@@ -1,0 +1,106 @@
+naslov: Prijavnica za sakrament svete potvrde (krizmu)
+sakrament: krizma
+gumb: Ispunite prijavnicu za krizmu
+redoslijed: 2
+aktivna: true
+poruka_zatvoreno: Prijave za krizmu trenutno nisu otvorene. Javite se, molimo, župniku osobno ili telefonom.
+uvod: >-
+  Dragi roditelji, draga mladeži, radujemo se što želite krenuti putem priprave
+  za svetu potvrdu. Ispunite prijavnicu u miru, s djetetom uz sebe. Polja
+  označena zvjezdicom su obavezna. Prijavnica stiže izravno u župni ured, a
+  župnik će vam se javiti.
+citat: Tada polagahu ruke na njih, a oni primahu Duha Svetoga.
+izvor_citata: Dj 8,17
+sekcije:
+  - naslov: Krizmanik ili krizmanica
+    opis: ''
+    polja:
+      - { oznaka: Ime, vrsta: tekst, obavezno: true, sirina: pola }
+      - { oznaka: Prezime, vrsta: tekst, obavezno: true, sirina: pola }
+      - { oznaka: Datum rođenja, vrsta: datum, obavezno: true, sirina: pola }
+      - { oznaka: Mjesto rođenja, vrsta: tekst, obavezno: true, sirina: pola }
+      - { oznaka: Ulica i kućni broj, vrsta: tekst, obavezno: true, sirina: pola }
+      - { oznaka: Mjesto stanovanja, vrsta: tekst, obavezno: true, sirina: pola, pomoc: 'Npr. Sunja, Staza, Bobovac' }
+      - { oznaka: Škola, vrsta: tekst, obavezno: true, sirina: pola }
+      - oznaka: Razred
+        vrsta: izbor
+        obavezno: true
+        sirina: pola
+        opcije: [7. razred, 8. razred, Srednja škola, Odrasla osoba]
+      - { oznaka: Mobitel krizmanika, vrsta: telefon, obavezno: false, sirina: pola }
+  - naslov: Primljeni sakramenti
+    opis: Krštenje i prvu pričest upisujemo u crkvene knjige, zato nam trebaju točni podaci.
+    polja:
+      - oznaka: Kršten ili krštena u našoj župi
+        vrsta: jedan_od
+        obavezno: true
+        opcije: [Da, Ne]
+      - { oznaka: Župa krštenja, vrsta: tekst, obavezno: true, sirina: pola, ovisi_o: Kršten ili krštena u našoj župi, ovisi_vrijednost: Ne }
+      - { oznaka: Datum krštenja, vrsta: datum, obavezno: false, sirina: pola, ovisi_o: Kršten ili krštena u našoj župi, ovisi_vrijednost: Ne }
+      - oznaka: Krsni list ili potvrda o krštenju
+        vrsta: datoteka
+        obavezno: false
+        ovisi_o: Kršten ili krštena u našoj župi
+        ovisi_vrijednost: Ne
+        pomoc: Ako nije kršten u našoj župi. Možete priložiti sliku ili PDF, ili potvrdu donijeti u župni ured.
+      - { oznaka: Župa i godina prve pričesti, vrsta: tekst, obavezno: true, pomoc: 'Npr. Sunja, 2022.' }
+  - naslov: Roditelji ili skrbnici
+    opis: ''
+    polja:
+      - { oznaka: Ime i prezime oca, vrsta: tekst, obavezno: true, sirina: pola }
+      - { oznaka: Ime i prezime majke, vrsta: tekst, obavezno: true, sirina: pola, pomoc: 'S djevojačkim prezimenom, npr. Ana Horvat rođ. Kovač' }
+      - { oznaka: Mobitel roditelja, vrsta: telefon, obavezno: true, sirina: pola }
+      - { oznaka: E-mail roditelja, vrsta: email, obavezno: true, sirina: pola, pomoc: Na ovu adresu stižu obavijesti o pripravi. }
+  - naslov: Kum ili kuma
+    opis: >-
+      Kum mora biti krizman, imati navršenih 16 godina i živjeti u skladu s vjerom
+      (ako je u braku, vjenčan je u Crkvi). Kum ne može biti otac ni majka
+      krizmanika. Ako kum nije iz naše župe, treba donijeti posvjedočenje iz svoje
+      župe. Ako još niste odabrali kuma, podatke možete javiti i kasnije.
+    polja:
+      - { oznaka: Ime i prezime kuma, vrsta: tekst, obavezno: false, sirina: pola }
+      - { oznaka: Mjesto stanovanja kuma, vrsta: tekst, obavezno: false, sirina: pola }
+      - { oznaka: Župa kojoj kum pripada, vrsta: tekst, obavezno: false, sirina: pola }
+      - { oznaka: Mobitel kuma, vrsta: telefon, obavezno: false, sirina: pola }
+      - oznaka: Je li to isti kum kao na krštenju
+        vrsta: jedan_od
+        obavezno: false
+        opcije: [Da, Ne]
+        pomoc: Crkva to lijepo preporučuje, ali nije obavezno.
+      - { kljuc: kum potvrda uvjeta, oznaka: 'Kum je krizman, ima navršenih 16 godina i živi u skladu s naukom Crkve', vrsta: kvacica, obavezno: false }
+      - oznaka: Posvjedočenje za kuma
+        vrsta: datoteka
+        obavezno: false
+        pomoc: Samo ako kum nije iz naše župe. Možete ga donijeti i u župni ured.
+  - naslov: Vjeronauk i napomena
+    opis: ''
+    polja:
+      - oznaka: Pohađa školski vjeronauk
+        vrsta: jedan_od
+        obavezno: true
+        opcije: [Da, Ne]
+      - { oznaka: Poruka župniku, vrsta: dugi_tekst, obavezno: false, pomoc: Sve što biste nam htjeli reći ili pitati. }
+  - naslov: Suglasnost roditelja
+    opis: ''
+    polja:
+      - kljuc: suglasnost roditelja
+        oznaka: >-
+          Kao roditelj (skrbnik) suglasan sam da moje dijete pristupi pripravi za
+          sakrament svete potvrde. Poticat ću ga na redoviti dolazak na susrete
+          priprave, školski vjeronauk i nedjeljnu svetu misu.
+        vrsta: kvacica
+        obavezno: true
+      - { oznaka: Ime i prezime roditelja koji ispunjava prijavu, vrsta: tekst, obavezno: true, sirina: pola }
+      - kljuc: privola za osobne podatke
+        oznaka: >-
+          Suglasan sam da župa prikupi i čuva ove podatke samo radi priprave i
+          upisa sakramenta u crkvene knjige, u skladu s Općom uredbom o zaštiti
+          podataka i Općom odlukom HBK o zaštiti osobnih podataka.
+        vrsta: kvacica
+        obavezno: true
+zahvala_naslov: Hvala, prijava je stigla u župni ured
+zahvala: >-
+  Primili smo vašu prijavnicu za krizmu. Župnik će vam se javiti o početku
+  susreta priprave. Ako želite nešto dodati ili ispraviti, slobodno nazovite
+  župni ured. Molimo za vas i vašu obitelj da ovaj put prijeđete radosno, otvoreni
+  Duhu Svetomu.
