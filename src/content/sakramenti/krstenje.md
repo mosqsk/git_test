@@ -1,16 +1,16 @@
 ---
-naziv: "Krštenje"
+naziv: Krštenje
 redoslijed: 1
-citat: "Pođite dakle i učinite mojim učenicima sve narode krsteći ih u ime Oca i Sina i Duha Svetoga."
-izvor_citata: "Mt 28,19"
-kratko: "Krštenje djece rado slavimo druge nedjelje u mjesecu, na župnoj svetoj misi u 11:00 u crkvi u Sunji, kako bi cijela župna obitelj s vama zahvalila Bogu za novi život. Moguće je krštenje i subotom, između 11:00 i 12:30. Kada je više krštenja, sva djeca primaju sakrament zajedno, u istom slavlju."
+citat: Pođite dakle i učinite mojim učenicima sve narode krsteći ih u ime Oca i Sina i Duha Svetoga.
+izvor_citata: Mt 28,19
+kratko: Krštenje djece rado slavimo druge nedjelje u mjesecu, na župnoj svetoj misi u 11:00 u crkvi u Sunji, kako bi cijela župna obitelj s vama zahvalila Bogu za novi život. Moguće je krštenje i subotom, između 11:00 i 12:30. Kada je više krštenja, sva djeca primaju sakrament zajedno, u istom slavlju.
+rok: Najmanje mjesec dana prije krštenja
 dokumenti:
-  - "Izvod iz matice rođenih djeteta (može i preslika)"
-  - "Podaci o roditeljima (ime, prezime, vjeroispovijest, crkveno vjenčanje)"
-  - "Za kuma: potvrda vlastitog župnika da je kršten, krizman i, ako je oženjen, crkveno vjenčan"
-  - "Dopuštenje vlastitog župnika ako roditelji ne pripadaju našoj župi"
-kome_se_javiti: "Župni ured, u radno vrijeme ureda"
-rok: "Najmanje mjesec dana prije krštenja"
+  - Izvod iz matice rođenih djeteta (može i preslika)
+  - Podaci o roditeljima (ime, prezime, vjeroispovijest, crkveno vjenčanje)
+  - 'Za kuma: potvrda vlastitog župnika da je kršten, krizman i, ako je oženjen, crkveno vjenčan'
+  - Dopuštenje vlastitog župnika ako roditelji ne pripadaju našoj župi
+kome_se_javiti: Župni ured, u radno vrijeme ureda
 ---
 
 Dijete koje donosite na krštenje nije samo vaš dar, nego i Božji dar cijeloj Crkvi. Zato ga ne krstimo „privatno”, nego u nedjelju, Dan Gospodnji, kada se okuplja zajednica koja će ga prihvatiti kao svoje i moliti za njega.
@@ -20,7 +20,7 @@ Dijete koje donosite na krštenje nije samo vaš dar, nego i Božji dar cijeloj 
 Crkva to ne traži iz navike, nego iz ljubavi prema otajstvu koje slavimo. U općim napomenama **Reda krštenja** stoji da se krštenje, kako bi se istaknula njegova vazmena narav, preporučuje slaviti u vazmenom bdjenju ili u nedjelju, kada Crkva spominje Gospodinovo uskrsnuće, i to može biti unutar svete mise, da bi cijela zajednica mogla sudjelovati. Isto tako, ako je moguće, neka se sva novorođenčad krsti zajedno, u istom slavlju, i neka se bez opravdana razloga krštenje u istoj crkvi ne slavi više puta istoga dana.
 
 > „Iako se krštenje može slaviti bilo kojeg dana, preporučuje se da se redovito slavi u nedjelju ili, ako je moguće, u vazmenom bdjenju.”
-> — *Zakonik kanonskoga prava*, kan. 856
+> — _Zakonik kanonskoga prava_, kan. 856
 
 ### Kumovi
 
@@ -36,7 +36,7 @@ Biti kum nije počast ni obiteljska obveza, nego služba vjere. Kum obećava da 
 
 Prema kan. 874, za kuma može biti primljen onaj koga su izabrali roditelji i tko ima nakanu vršiti tu službu, tko je navršio šesnaest godina, tko je katolik, krizman i već je primio svetu pričest te živi životom u skladu s vjerom i službom koju preuzima, tko nije pod nekom zakonito izrečenom crkvenom kaznom i tko nije otac ili majka krštenika. Kršćanin koji nije katolik može biti samo svjedok krštenja, i to zajedno s katoličkim kumom.
 
-Cijeli tekst Zakonika: [Codex Iuris Canonici na vatican.va](https://www.vatican.va/archive/cod-iuris-canonici/cic_index_lt.html) (latinski izvornik; hrvatski prijevod izdala je Glas Koncila).
+Cijeli tekst Zakonika: [Codex Iuris Canonici na vatican.va](https://www.vatican.va/archive/cod-iuris-canonici/cic_index_la.html) (latinski izvornik; hrvatski prijevod izdala je Glas Koncila).
 
 ### Priprava
 
