@@ -29,6 +29,12 @@ const sadrzaji = await Promise.all(sakramenti.map(async (s) => ({ s, Content: (a
           </summary>
           <div class="grid gap-8 border-t border-crta px-5 py-6 sm:px-6 lg:grid-cols-[1.2fr_1fr]">
             <div>
+              {s.data.citat && (
+                <figure class="mb-6 border-l-4 border-zlatna pl-5">
+                  <blockquote class="font-serif text-xl italic leading-relaxed text-tinta">„{s.data.citat}”</blockquote>
+                  {s.data.izvor_citata && <figcaption class="mt-2 text-[0.95rem] font-semibold text-siva">{s.data.izvor_citata}</figcaption>}
+                </figure>
+              )}
               {s.data.kratko && <p class="text-lg">{s.data.kratko}</p>}
               <div class="proza mt-4"><Content /></div>
             </div>

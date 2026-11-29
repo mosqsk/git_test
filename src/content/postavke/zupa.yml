@@ -7,33 +7,54 @@ logo_biskupije: https://biskupija-sisak.hr/wp-content/uploads/2022/03/logo.png
 poveznica_biskupije: https://biskupija-sisak.hr/
 opis: Dobro došli na mrežnu stranicu župe svete Marije Magdalene u Sunji. Ovdje su raspored svetih misa, tjedne obavijesti, upute za sakramente i sve što trebate znati o životu naše župne zajednice.
 raspored_misa:
-  - oznaka: '[PRIMJER] Nedjelja i zapovjedni blagdani'
+  - oznaka: Nedjelja – župna crkva u Sunji
     dani:
       - ned
     vremena:
-      - '8:00'
-      - '10:00'
-      - '11:30'
-      - '18:00'
-    napomena: ''
-  - oznaka: '[PRIMJER] Radni dan (ponedjeljak – petak)'
+      - '11:00'
+    napomena: Župna sveta misa svake nedjelje
+  - oznaka: Nedjelja – Staza i Drljača
+    dani:
+      - ned
+    vremena:
+      - '9:30'
+    napomena: Svake nedjelje u crkvama u Stazi i Drljači
+  - oznaka: Nedjelja – Bobovac
+    dani:
+      - ned
+    vremena:
+      - '13:00'
+    napomena: Svake druge nedjelje u crkvi u Bobovcu
+  - oznaka: Ponedjeljak
     dani:
       - pon
+    vremena: []
+    napomena: Kroz godinu ponedjeljkom nema svete mise. U došašću zornice 30. studenoga i 14. prosinca u 6:00.
+  - oznaka: Utorak – petak
+    dani:
       - uto
       - sri
       - cet
       - pet
     vremena:
-      - '7:00'
       - '18:00'
-    napomena: Večernja misa ljeti u 19:00
-  - oznaka: '[PRIMJER] Subota'
+    napomena: Četvrtkom nakon mise klanjanje pred Presvetim u 18:30
+  - oznaka: Subota
     dani:
       - sub
     vremena:
-      - '7:00'
-      - '18:00'
-    napomena: Večernja misa je nedjeljna (vigilija)
+      - '8:00'
+    napomena: ''
+  - oznaka: Zornice u došašću (utorak – subota)
+    dani:
+      - uto
+      - sri
+      - cet
+      - pet
+      - sub
+    vremena:
+      - '6:00'
+    napomena: Nakon svake zornice kratko klanjanje
 ispovijed:
   - kada: '[PRIMJER] Svaki dan pola sata prije večernje mise'
     napomena: ''
