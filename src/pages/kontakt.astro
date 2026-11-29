@@ -1,6 +1,7 @@
 ---
 import Osnova from '../layouts/Osnova.astro';
 import NaslovStranice from '../components/NaslovStranice.astro';
+import DarZaZupu from '../components/DarZaZupu.astro';
 import Ikona from '../components/Ikona.astro';
 import { postavke, telHref, ibanRazmak } from '../lib/sadrzaj';
 import 'leaflet/dist/leaflet.css';
@@ -53,29 +54,7 @@ const googleKarte = `https://www.google.com/maps/dir/?api=1&destination=${a.lat}
         <p class="px-5 py-3 text-sm text-siva">Karta: © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a> suradnici · <a href={navigacija} target="_blank" rel="noopener">Otvori veću kartu</a></p>
       </div>
 
-      {p.iban && (
-        <div id="donacije" class="kartica scroll-mt-28 border-2 border-zlatna">
-          <p class="nadnaslov">Donacije</p>
-          <h2 class="mt-1 text-2xl">Podržite svoju župu</h2>
-          <p class="mt-2 text-siva">Hvala na svakom daru za potrebe župe, obnovu crkve i Caritas.</p>
-          <dl class="mt-5 space-y-3">
-            {p.primatelj && <div><dt class="text-sm text-siva">Primatelj</dt><dd class="font-semibold">{p.primatelj}</dd></div>}
-            <div>
-              <dt class="text-sm text-siva">IBAN</dt>
-              <dd class="mt-1 flex flex-wrap items-center gap-3">
-                <span id="iban" class="font-mono text-lg font-semibold tracking-wide sm:text-xl">{ibanRazmak(p.iban)}</span>
-                <button type="button" id="kopiraj-iban" data-iban={p.iban.replace(/\s+/g, '')} class="gumb min-h-11 px-4 text-base">
-                  <Ikona ime="kopiraj" /> <span>Kopiraj</span>
-                </button>
-              </dd>
-            </div>
-            {p.banka && <div><dt class="text-sm text-siva">Banka</dt><dd>{p.banka}</dd></div>}
-            {p.oib && <div><dt class="text-sm text-siva">OIB</dt><dd class="tabular-nums">{p.oib}</dd></div>}
-            <div><dt class="text-sm text-siva">Opis plaćanja</dt><dd>Dar za župu</dd></div>
-          </dl>
-          <p id="iban-poruka" class="mt-3 text-sm font-semibold text-akcent" role="status" aria-live="polite"></p>
-        </div>
-      )}
+      <DarZaZupu />
     </div>
   </section>
 </Osnova>
@@ -115,6 +94,6 @@ const googleKarte = `https://www.google.com/maps/dir/?api=1&destination=${a.lat}
     }
     if (poruka) poruka.textContent = 'IBAN je kopiran. Zalijepite ga u aplikaciju svoje banke.';
     const tekst = gumb.querySelector('span');
-    if (tekst) { tekst.textContent = 'Kopirano ✓'; setTimeout(() => (tekst.textContent = 'Kopiraj'), 2500); }
+    if (tekst) { tekst.textContent = 'Kopirano ✓'; setTimeout(() => (tekst.textContent = 'Kopiraj IBAN'), 2500); }
   });
 </script>

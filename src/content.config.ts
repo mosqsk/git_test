@@ -114,6 +114,8 @@ const sakramenti = defineCollection({
   schema: z.object({
     naziv: z.string(),
     redoslijed: z.coerce.number().default(10),
+    citat: opcionalniTekst,
+    izvor_citata: opcionalniTekst,
     kratko: opcionalniTekst,
     dokumenti: z.array(z.string()).default([]),
     kome_se_javiti: opcionalniTekst,

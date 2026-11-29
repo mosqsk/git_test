@@ -4,7 +4,7 @@ import '@fontsource-variable/lora';
 import '@fontsource-variable/lora/wght-italic.css';
 import '@fontsource-variable/source-sans-3';
 import { getCollection, getEntry, render } from 'astro:content';
-import QRCode from 'qrcode';
+import bwipjs from 'bwip-js/node';
 import ObrisCrkve from '../../../components/ObrisCrkve.astro';
 import { listici, postavke, ibanRazmak } from '../../../lib/sadrzaj';
 import { datumDugi, datumKratki, danUTjednu, danIMjesec, isoDan, velikoSlovo } from '../../../lib/datum';
@@ -22,20 +22,15 @@ const d = l.data;
 const naslovNedjelje = d.liturgijski_naslov || d.naslov;
 const mjesto = p.adresa.mjesto;
 
+// QR kodovi se izrađuju pri gradnji stranice (bwip-js se već koristi za HUB3 barkod).
 const qr = (put: string) =>
-  QRCode.toString(new URL(put, Astro.site).href, {
-    type: 'svg',
-    errorCorrectionLevel: 'M',
-    margin: 0,
-    color: { dark: '#2a2522', light: '#0000' },
-  });
-const [qrListic, qrOZupi, qrKalendar, qrSakramenti, qrDar] = await Promise.all([
-  qr(`/listici/${l.id}/`),
-  qr('/o-zupi/'),
-  qr('/kalendar/'),
-  qr('/sakramenti/'),
-  qr('/kontakt/#donacije'),
-]);
+  bwipjs.toSVG({ bcid: 'qrcode', text: new URL(put, Astro.site).href, eclevel: 'M', barcolor: '2a2522' } as any);
+const qrListic = qr(`/listici/${l.id}/`);
+const qrOZupi = qr('/o-zupi/');
+const qrKalendar = qr('/kalendar/');
+const qrSakramenti = qr('/sakramenti/');
+// Odjeljak „Dar za župu” na stranici Kontakt postoji samo kad je upisan IBAN.
+const qrDar = qr(p.iban ? '/kontakt/#donacije' : '/kontakt/');
 
 const minute = (v: string) => { const [h, m = '0'] = v.split(/[:.]/); return Number(h) * 60 + Number(m); };
 const poDanima = new Map<string, typeof d.nakane>();
@@ -216,7 +211,7 @@ const podnozje = `Župni listić · ${mjesto}${d.broj ? ` · br. ${d.broj}` : ''
         <div class="qrk"><div class="qr" set:html={qrKalendar} /><div><b>Kalendar</b><span>Sve mise, događaji i blagdani u župi i filijalama. Kalendar možete dodati i u svoj mobitel.</span></div></div>
         <div class="qrk"><div class="qr" set:html={qrSakramenti} /><div><b>Sakramenti</b><span>Krštenje, prva pričest, krizma, vjenčanje i bolesničko pomazanje: kako se prijaviti i koji su dokumenti potrebni.</span></div></div>
         <div class="qrk dar"><div class="qr" set:html={qrDar} /><div><b>Dar za župu</b>
-          <span>{p.iban ? <>IBAN <span class="iban" style="display:inline">{ibanRazmak(p.iban)}</span>. </> : 'IBAN i uplata mobilnim bankarstvom. '}Hvala vam na svakom daru kojim podupirete život naše župe!</span></div></div>
+          <span>{p.iban ? <>IBAN <span class="iban" style="display:inline">{ibanRazmak(p.iban)}</span>. Skenirajte za uplatu mobilnim bankarstvom. </> : 'Podatke za uplatu dobit ćete u župnom uredu. '}Hvala vam na svakom daru kojim podupirete život naše župe!</span></div></div>
       </div>
       <div class="ured">
         <img src={p.logo || '/logo/zupa-znak.svg'} alt="" />
