@@ -17,13 +17,18 @@ const godina = new Date().getFullYear();
           </address>
         </div>
       </div>
-      {p.logo_biskupije && (
-        p.poveznica_biskupije
-          ? <a href={p.poveznica_biskupije} target="_blank" rel="noopener" class="mt-6 inline-block" title={p.biskupija ? p.biskupija.split('·')[0].trim() : 'Biskupija'}>
-              <img src={p.logo_biskupije} alt={p.biskupija ? p.biskupija.split('·')[0].trim() : 'Biskupija'} class="h-16 w-auto max-w-[260px] object-contain" loading="lazy" />
-            </a>
-          : <img src={p.logo_biskupije} alt={p.biskupija ? p.biskupija.split('·')[0].trim() : 'Biskupija'} class="mt-6 h-16 w-auto max-w-[260px] object-contain" loading="lazy" />
-      )}
+      {p.logo_biskupije && (() => {
+        const ime = p.biskupija ? p.biskupija.split('·')[0].trim() : 'Biskupija';
+        const sadrzaj = (
+          <>
+            <span class="grid h-16 w-16 shrink-0 place-items-center"><img src={p.logo_biskupije} alt="" class="h-14 w-auto object-contain" loading="lazy" /></span>
+            <span class="font-serif text-xl font-semibold text-tinta">{ime}</span>
+          </>
+        );
+        return p.poveznica_biskupije
+          ? <a href={p.poveznica_biskupije} target="_blank" rel="noopener" class="mt-6 flex items-center gap-4 no-underline hover:text-akcent">{sadrzaj}</a>
+          : <div class="mt-6 flex items-center gap-4">{sadrzaj}</div>;
+      })()}
     </div>
     <div>
       <p class="font-semibold">Kontakt</p>
