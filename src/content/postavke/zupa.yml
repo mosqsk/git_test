@@ -13,38 +13,33 @@ raspored_misa:
     vremena:
       - '11:00'
     napomena: Župna sveta misa svake nedjelje
-  - oznaka: Nedjelja – Staza i Drljača
+  - oznaka: Nedjelja – Staza
     dani:
       - ned
     vremena:
       - '9:30'
-    napomena: Svake nedjelje u crkvama u Stazi i Drljači
-  - oznaka: Nedjelja – Bobovac
+    napomena: Svake nedjelje u crkvama u Stazi ili Drljači
+  - oznaka: Svaka druga nedjelja – Bobovac
     dani:
       - ned
     vremena:
       - '13:00'
     napomena: Svake druge nedjelje u crkvi u Bobovcu
-  - oznaka: Ponedjeljak
+  - oznaka: Ponedjeljak u Adventu
     dani:
       - pon
-    vremena: []
-    napomena: Kroz godinu ponedjeljkom nema svete mise. U došašću zornice 30. studenoga i 14. prosinca u 6:00.
-  - oznaka: Utorak – petak
+    vremena:
+      - '06:00'
+    napomena: U došašću zornice 30. studenoga i 14. prosinca u 6:00.
+  - oznaka: Utorak – Subota
     dani:
       - uto
       - sri
       - cet
       - pet
     vremena:
-      - '18:00'
+      - '06:00'
     napomena: Kroz godinu. Četvrtkom nakon mise klanjanje pred Presvetim u 18:30. U došašću umjesto večernje mise slavimo zornice u 6:00.
-  - oznaka: Subota
-    dani:
-      - sub
-    vremena:
-      - '8:00'
-    napomena: Kroz godinu. U došašću umjesto ove mise zornica u 6:00.
   - oznaka: Zornice u došašću (utorak – subota)
     dani:
       - uto
@@ -56,12 +51,8 @@ raspored_misa:
       - '6:00'
     napomena: U došašću su zornice jedine mise radnim danom. Nakon svake zornice kratko klanjanje.
 ispovijed:
-  - kada: '[PRIMJER] Svaki dan pola sata prije večernje mise'
+  - kada: Svaki dan pola sata prije večernje mise
     napomena: ''
-  - kada: '[PRIMJER] Subotom 17:00 – 18:00'
-    napomena: ''
-  - kada: '[PRIMJER] Prvi petak u mjesecu od 16:30'
-    napomena: Pohod bolesnicima u jutarnjim satima
 adresa:
   ulica: Matije Gupca 29
   postanski_broj: '44210'
@@ -72,11 +63,9 @@ telefon: +385 44 833 087
 mobitel: ''
 email: ivankuzmic86@gmail.com
 radno_vrijeme_ureda:
-  - dani: '[PRIMJER] Ponedjeljak, srijeda, petak'
-    vrijeme: 9:00 – 11:00
-  - dani: '[PRIMJER] Utorak i četvrtak'
-    vrijeme: 16:00 – 17:30
-napomena_ureda: '[PRIMJER] Za hitne slučajeve (bolesnik na samrti) nazovite župni ured u bilo koje doba.'
+  - dani: Utorak, srijeda, četvrtak, petak
+    vrijeme: 16:00 - 17:30
+napomena_ureda: Za hitne slučajeve (bolesnik na samrti) nazovite župni ured u bilo koje doba.
 iban: ''
 primatelj: Župa sv. Marije Magdalene, Sunja
 banka: ''
