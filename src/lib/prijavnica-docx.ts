@@ -1,4 +1,5 @@
-// Izrada Word dokumenta (.docx) iz ispunjene prijavnice.
+// Izrada Word dokumenta (.docx) iz ispunjene prijavnice – u pregledniku, prije slanja.
+// @ts-nocheck
 import {
   AlignmentType, BorderStyle, Document, Footer, HeadingLevel, Packer, Paragraph, ShadingType,
   Table, TableCell, TableRow, TextRun, WidthType,
@@ -21,7 +22,7 @@ export function vrijednost(polje, v) {
   if (prazno(v)) return polje.vrsta === 'kvacica' ? 'Ne' : '—';
   if (polje.vrsta === 'datoteka') {
     const ime = typeof v === 'object' ? v.filename || v.name || 'prilog' : String(v);
-    return `${ime} (priložen uz e-mail / u Netlifyju pod Forms)`;
+    return `${ime} (priložen uz prijavu)`;
   }
   if (polje.vrsta === 'datum') return datum(v);
   if (polje.vrsta === 'kvacica') return v ? 'Da ✓' : 'Ne';
@@ -60,7 +61,6 @@ function red(oznaka, odgovor) {
   });
 }
 
-/** @returns {Promise<Buffer>} */
 export async function izradiDocx(opis, data, primljeno = new Date()) {
   const kada = primljeno.toLocaleString('hr-HR', { timeZone: 'Europe/Zagreb', dateStyle: 'long', timeStyle: 'short' });
   const djeca = [
@@ -100,7 +100,7 @@ export async function izradiDocx(opis, data, primljeno = new Date()) {
       children: djeca,
     }],
   });
-  return Packer.toBuffer(doc);
+  return Packer.toBlob(doc);
 }
 
 export function nazivDatoteke(opis, data, primljeno = new Date()) {

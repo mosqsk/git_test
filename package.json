@@ -19,7 +19,6 @@
     "bwip-js": "^4.11.4",
     "docx": "^9.16.2",
     "leaflet": "^1.9.4",
-    "nodemailer": "^10.6.1",
     "tailwindcss": "^4.3.5"
   }
 }

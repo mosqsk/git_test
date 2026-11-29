@@ -16,6 +16,15 @@ const p = await postavke();
 const sekcije = pripremiSekcije(d);
 const ime = imeObrasca(prijavnica.id);
 const imaDatoteka = sekcije.some((s) => s.polja.some((f) => f.vrsta === 'datoteka'));
+// Opis prijavnice (bez osobnih podataka) za izradu Word dokumenta u pregledniku.
+const opis = {
+  id: prijavnica.id,
+  naslov: d.naslov,
+  zupa: p.naziv,
+  adresa: `${p.adresa.ulica}, ${p.adresa.postanski_broj} ${p.adresa.mjesto}`.trim(),
+  telefon: p.telefon,
+  sekcije: sekcije.map((s) => ({ naslov: s.naslov, polja: s.polja.map((f) => ({ ime: f.ime, oznaka: f.oznaka, vrsta: f.vrsta, uvjetno: Boolean(f.uvjet) })) })),
+};
 const tipUnosa: Record<string, string> = { tekst: 'text', email: 'email', telefon: 'tel', datum: 'date', broj: 'number' };
 const autocomplete: Record<string, string> = { email: 'email', telefon: 'tel' };
 ---
@@ -47,13 +56,15 @@ const autocomplete: Record<string, string> = { email: 'email', telefon: 'tel' };
         action={`/prijava/${prijavnica.id}/hvala/`}
         data-netlify="true"
         netlify-honeypot="bot-field"
-        enctype={imaDatoteka ? 'multipart/form-data' : undefined}
+        enctype="multipart/form-data"
         class="prijavnica grid max-w-4xl gap-6"
         data-prijavnica
       >
         <input type="hidden" name="form-name" value={ime} />
         <input type="hidden" name="prijavnica" value={d.naslov} />
         <p class="hidden"><label>Ne ispunjavajte ovo polje: <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+        <p class="hidden"><label for="prijavnica-word">Prijavnica (Word dokument)</label> <input type="file" id="prijavnica-word" name="prijavnica-word" tabindex="-1" /></p>
+        <script type="application/json" data-opis set:html={JSON.stringify(opis)} />
 
         {sekcije.map((s, si) => (
           <fieldset class="kartica min-w-0">
@@ -174,9 +185,31 @@ const autocomplete: Record<string, string> = { email: 'email', telefon: 'tel' };
       obrazac.classList.add('provjereno');
       greska?.classList.remove('hidden');
     }, true);
-    obrazac.addEventListener('submit', () => {
+    // Prije slanja složi prijavnicu kao Word dokument i priloži je, pa je župni ured dobije u mailu.
+    let dokumentSpreman = false;
+    obrazac.addEventListener('submit', async (e) => {
       const gumb = obrazac.querySelector<HTMLButtonElement>('[data-posalji]');
       if (gumb) { gumb.disabled = true; gumb.textContent = 'Šaljem…'; }
+      if (dokumentSpreman) return;
+      e.preventDefault();
+      try {
+        const { izradiDocx, nazivDatoteke } = await import('../../../lib/prijavnica-docx');
+        const opis = JSON.parse(obrazac.querySelector('[data-opis]')!.textContent!);
+        const data: Record<string, unknown> = {};
+        for (const [k, v] of new FormData(obrazac)) {
+          if (v instanceof File) { if (v.size) data[k] = v; } else data[k] = v;
+        }
+        const sada = new Date();
+        const blob = await izradiDocx(opis, data, sada);
+        const polje = obrazac.querySelector<HTMLInputElement>('#prijavnica-word')!;
+        const dt = new DataTransfer();
+        dt.items.add(new File([blob], nazivDatoteke(opis, data, sada), { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' }));
+        polje.files = dt.files;
+      } catch (greska) {
+        console.warn('Word dokument nije izrađen, prijava se šalje bez njega.', greska);
+      }
+      dokumentSpreman = true;
+      obrazac.submit();
     });
     obrazac.querySelector('[data-ispis]')?.addEventListener('click', () => window.print());
   }
