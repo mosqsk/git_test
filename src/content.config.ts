@@ -177,4 +177,46 @@ const crkve = defineCollection({
   }),
 });
 
-export const collections = { crkve, postavke, obavijesti, listici, dogadaji, sakramenti, zajednice, svecenici, stranice };
+/** Prijavnice za sakramente (mrežni obrazac). Polja i kategorije uređuju se u /admin. */
+const VRSTE_POLJA = ['tekst', 'dugi_tekst', 'email', 'telefon', 'datum', 'broj', 'izbor', 'jedan_od', 'kvacica', 'datoteka'] as const;
+const prijavnice = defineCollection({
+  loader: glob({ pattern: '**/*.{yml,yaml}', base: './src/content/prijavnice' }),
+  schema: z.object({
+    naslov: z.string(),
+    sakrament: opcionalniTekst,
+    gumb: z.string().optional().nullable().transform((v) => v || 'Ispunite prijavnicu'),
+    redoslijed: z.coerce.number().default(10),
+    aktivna: z.boolean().default(true),
+    poruka_zatvoreno: opcionalniTekst,
+    uvod: opcionalniTekst,
+    citat: opcionalniTekst,
+    izvor_citata: opcionalniTekst,
+    sekcije: z
+      .array(
+        z.object({
+          naslov: z.string(),
+          opis: opcionalniTekst,
+          polja: z
+            .array(
+              z.object({
+                oznaka: z.string(),
+                kljuc: opcionalniTekst,
+                vrsta: z.enum(VRSTE_POLJA).default('tekst'),
+                obavezno: z.boolean().default(false),
+                sirina: z.enum(['puna', 'pola']).default('puna'),
+                pomoc: opcionalniTekst,
+                opcije: z.array(z.coerce.string()).nullable().optional().transform((v) => v ?? []),
+                ovisi_o: opcionalniTekst,
+                ovisi_vrijednost: opcionalniTekst,
+              }),
+            )
+            .default([]),
+        }),
+      )
+      .default([]),
+    zahvala_naslov: z.string().optional().nullable().transform((v) => v || 'Hvala, prijava je poslana'),
+    zahvala: opcionalniTekst,
+  }),
+});
+
+export const collections = { prijavnice, crkve, postavke, obavijesti, listici, dogadaji, sakramenti, zajednice, svecenici, stranice };

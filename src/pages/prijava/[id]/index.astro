@@ -1,0 +1,183 @@
+---
+import { getCollection } from 'astro:content';
+import Osnova from '../../../layouts/Osnova.astro';
+import NaslovStranice from '../../../components/NaslovStranice.astro';
+import Ikona from '../../../components/Ikona.astro';
+import { postavke, telHref } from '../../../lib/sadrzaj';
+import { pripremiSekcije, imeObrasca } from '../../../lib/prijavnica';
+
+export async function getStaticPaths() {
+  return (await getCollection('prijavnice')).map((prijavnica) => ({ params: { id: prijavnica.id }, props: { prijavnica } }));
+}
+
+const { prijavnica } = Astro.props;
+const d = prijavnica.data;
+const p = await postavke();
+const sekcije = pripremiSekcije(d);
+const ime = imeObrasca(prijavnica.id);
+const imaDatoteka = sekcije.some((s) => s.polja.some((f) => f.vrsta === 'datoteka'));
+const tipUnosa: Record<string, string> = { tekst: 'text', email: 'email', telefon: 'tel', datum: 'date', broj: 'number' };
+const autocomplete: Record<string, string> = { email: 'email', telefon: 'tel' };
+---
+<Osnova naslov={d.naslov} opis={d.uvod || d.naslov}>
+  <NaslovStranice nadnaslov="Prijavnica" naslov={d.naslov} uvod={d.uvod}>
+    {d.citat && (
+      <figure class="mt-6 max-w-2xl border-l-4 border-zlatna pl-5">
+        <blockquote class="font-serif text-lg italic text-tinta">„{d.citat}”</blockquote>
+        {d.izvor_citata && <figcaption class="mt-1 text-[0.95rem] font-semibold text-siva">{d.izvor_citata}</figcaption>}
+      </figure>
+    )}
+  </NaslovStranice>
+
+  <section class="omot py-10">
+    <p class="bez-ispisa mb-6"><a href={`/sakramenti/${d.sakrament ? `#${d.sakrament}` : ''}`} class="inline-flex items-center gap-1 font-semibold"><Ikona ime="lijevo" /> Natrag na sakramente</a></p>
+
+    {!d.aktivna ? (
+      <div class="kartica max-w-3xl">
+        <p class="text-lg">{d.poruka_zatvoreno || 'Prijave trenutno nisu otvorene.'}</p>
+        <div class="mt-4 flex flex-wrap gap-x-5 gap-y-2">
+          {p.telefon && <a href={telHref(p.telefon)} class="inline-flex items-center gap-2 font-semibold"><Ikona ime="telefon" /> {p.telefon}</a>}
+          {p.email && <a href={`mailto:${p.email}`} class="inline-flex items-center gap-2 font-semibold"><Ikona ime="mail" /> {p.email}</a>}
+        </div>
+      </div>
+    ) : (
+      <form
+        name={ime}
+        method="POST"
+        action={`/prijava/${prijavnica.id}/hvala/`}
+        data-netlify="true"
+        netlify-honeypot="bot-field"
+        enctype={imaDatoteka ? 'multipart/form-data' : undefined}
+        class="prijavnica grid max-w-4xl gap-6"
+        data-prijavnica
+      >
+        <input type="hidden" name="form-name" value={ime} />
+        <input type="hidden" name="prijavnica" value={d.naslov} />
+        <p class="hidden"><label>Ne ispunjavajte ovo polje: <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+
+        {sekcije.map((s, si) => (
+          <fieldset class="kartica min-w-0">
+            <legend class="sr-only">{s.naslov}</legend>
+            <h2 class="flex items-baseline gap-3 text-2xl" aria-hidden="true"><span class="font-sans text-base font-bold text-zlatna">{si + 1}.</span>{s.naslov}</h2>
+            {s.opis && <p class="mt-2 max-w-[68ch] text-siva">{s.opis}</p>}
+            <div class="mt-5 grid gap-x-5 gap-y-5 sm:grid-cols-2">
+              {s.polja.map((f) => {
+                const sirina = f.sirina === 'pola' && f.vrsta !== 'kvacica' && f.vrsta !== 'dugi_tekst' ? '' : 'sm:col-span-2';
+                const uvjet = f.uvjet ? { 'data-ovisi-o': f.uvjet.ime, 'data-vrijednost': f.uvjet.vrijednost } : {};
+                const zvjezdica = f.obavezno ? <span class="text-akcent" aria-hidden="true"> *</span> : null;
+                const pomocId = f.pomoc ? `${f.htmlId}-pomoc` : undefined;
+                const pomoc = f.pomoc ? <p id={pomocId} class="mt-1 text-[0.92rem] text-siva">{f.pomoc}</p> : null;
+                if (f.vrsta === 'kvacica') return (
+                  <div class={`${sirina}`} {...uvjet}>
+                    <label class="flex cursor-pointer items-start gap-3 rounded-xl bg-zlatna-blijeda p-4">
+                      <input type="checkbox" name={f.ime} id={f.htmlId} value="Da" required={f.obavezno} aria-describedby={pomocId} class="mt-1 h-5 w-5 shrink-0 accent-[var(--color-akcent)]" />
+                      <span>{f.oznaka}{zvjezdica}</span>
+                    </label>
+                    {pomoc}
+                  </div>
+                );
+                if (f.vrsta === 'jedan_od') return (
+                  <fieldset class={`${sirina} min-w-0`} {...uvjet}>
+                    <legend class="unos-oznaka">{f.oznaka}{zvjezdica}</legend>
+                    <div class="mt-2 flex flex-wrap gap-3">
+                      {f.opcije.map((o, oi) => (
+                        <label class="inline-flex min-h-12 cursor-pointer items-center gap-2 rounded-xl border border-crta bg-povrsina px-4 has-[:checked]:border-akcent has-[:checked]:bg-akcent-blijedi">
+                          <input type="radio" name={f.ime} value={o} required={f.obavezno && oi === 0} class="h-5 w-5 accent-[var(--color-akcent)]" />
+                          <span>{o}</span>
+                        </label>
+                      ))}
+                    </div>
+                    {pomoc}
+                  </fieldset>
+                );
+                return (
+                  <div class={sirina} {...uvjet}>
+                    <label for={f.htmlId} class="unos-oznaka">{f.oznaka}{zvjezdica}</label>
+                    {f.vrsta === 'dugi_tekst' ? (
+                      <textarea name={f.ime} id={f.htmlId} rows="4" required={f.obavezno} aria-describedby={pomocId} class="unos"></textarea>
+                    ) : f.vrsta === 'izbor' ? (
+                      <select name={f.ime} id={f.htmlId} required={f.obavezno} aria-describedby={pomocId} class="unos">
+                        <option value="">Odaberite…</option>
+                        {f.opcije.map((o) => <option value={o}>{o}</option>)}
+                      </select>
+                    ) : f.vrsta === 'datoteka' ? (
+                      <input type="file" name={f.ime} id={f.htmlId} required={f.obavezno} aria-describedby={pomocId} accept="image/*,application/pdf" class="unos unos-datoteka" />
+                    ) : (
+                      <input type={tipUnosa[f.vrsta] ?? 'text'} name={f.ime} id={f.htmlId} required={f.obavezno} aria-describedby={pomocId} autocomplete={autocomplete[f.vrsta]} inputmode={f.vrsta === 'broj' ? 'numeric' : undefined} class="unos" />
+                    )}
+                    {pomoc}
+                  </div>
+                );
+              })}
+            </div>
+          </fieldset>
+        ))}
+
+        <div class="kartica bez-ispisa flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <p class="max-w-[46ch] text-[0.95rem] text-siva">
+            Prijavnica stiže u župni ured{p.email ? ` (${p.email})` : ''}. Podatke čuvamo s poštovanjem i koristimo samo za pripravu i crkvene knjige.
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <button type="button" class="gumb-obrub" data-ispis><Ikona ime="ispis" /> Ispiši praznu</button>
+            <button type="submit" class="gumb" data-posalji><Ikona ime="mail" /> Pošalji prijavu</button>
+          </div>
+        </div>
+        <p class="bez-ispisa hidden rounded-xl bg-akcent-blijedi p-4 font-semibold text-akcent" role="alert" data-greska>Molimo, ispunite polja označena crvenom bojom.</p>
+        {imaDatoteka && <p class="bez-ispisa text-[0.92rem] text-siva">Priložene datoteke zajedno mogu imati najviše 8 MB. Ako je fotografija prevelika, slobodno je donesite u župni ured.</p>}
+      </form>
+    )}
+  </section>
+</Osnova>
+
+<style>
+  @reference '../../../styles/global.css';
+  .unos-oznaka { @apply block font-semibold; }
+  .unos {
+    @apply mt-1.5 block min-h-12 w-full rounded-xl border border-crta bg-povrsina px-4 py-2.5 text-base text-tinta;
+  }
+  .unos:focus { @apply border-akcent outline-none ring-2 ring-akcent/20; }
+  .unos-datoteka { @apply py-2 file:mr-3 file:rounded-lg file:border-0 file:bg-akcent-blijedi file:px-3 file:py-1.5 file:font-semibold file:text-akcent; }
+  .prijavnica.provjereno :user-invalid { @apply border-akcent bg-akcent-blijedi; }
+  [data-skriveno] { display: none; }
+  @media print {
+    .unos { border: 0; border-bottom: 1px solid #999; border-radius: 0; min-height: 2.2em; }
+    select.unos { appearance: none; }
+    .unos-datoteka { display: none; }
+    [data-skriveno] { display: block; }
+  }
+</style>
+
+<script>
+  const obrazac = document.querySelector<HTMLFormElement>('[data-prijavnica]');
+  if (obrazac) {
+    const uvjetni = [...obrazac.querySelectorAll<HTMLElement>('[data-ovisi-o]')];
+    const vrijednost = (ime: string) => {
+      const polja = [...obrazac.querySelectorAll<HTMLInputElement>(`[name="${CSS.escape(ime)}"]`)];
+      const odabrano = polja.find((p) => (p.type === 'radio' || p.type === 'checkbox' ? p.checked : true));
+      if (!odabrano) return '';
+      if (odabrano.type === 'checkbox') return odabrano.checked ? 'Da' : '';
+      return odabrano.value;
+    };
+    const osvjezi = () => {
+      for (const el of uvjetni) {
+        const prikazi = vrijednost(el.dataset.ovisiO!).trim().toLowerCase() === (el.dataset.vrijednost ?? '').trim().toLowerCase();
+        el.toggleAttribute('data-skriveno', !prikazi);
+        // Skrivena polja se ne šalju i ne traže ispunu.
+        el.querySelectorAll<HTMLInputElement>('input, select, textarea').forEach((p) => (p.disabled = !prikazi));
+      }
+    };
+    obrazac.addEventListener('change', osvjezi);
+    osvjezi();
+
+    const greska = obrazac.querySelector<HTMLElement>('[data-greska]');
+    obrazac.addEventListener('invalid', () => {
+      obrazac.classList.add('provjereno');
+      greska?.classList.remove('hidden');
+    }, true);
+    obrazac.addEventListener('submit', () => {
+      const gumb = obrazac.querySelector<HTMLButtonElement>('[data-posalji]');
+      if (gumb) { gumb.disabled = true; gumb.textContent = 'Šaljem…'; }
+    });
+    obrazac.querySelector('[data-ispis]')?.addEventListener('click', () => window.print());
+  }
+</script>

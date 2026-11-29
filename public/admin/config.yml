@@ -227,6 +227,85 @@ collections:
       - { name: kome_se_javiti, label: Kome se javiti, widget: string, required: false }
       - { name: body, label: Detaljnije upute, widget: markdown, required: false }
 
+  # ---------------------------------------------------------------- PRIJAVNICE
+  - name: prijavnice
+    label: Prijavnice (obrasci)
+    label_singular: Prijavnica
+    description: >-
+      Mrežne prijavnice za sakramente. Ovdje mijenjate dijelove (kategorije), pitanja i tekstove.
+      Ispunjene prijave stižu e-mailom u župni ured i vide se u Netlifyju pod Forms.
+    icon: assignment
+    folder: src/content/prijavnice
+    extension: yml
+    format: yaml
+    create: true
+    slug: '{{fields.sakrament}}'
+    identifier_field: naslov
+    summary: '{{naslov}}'
+    sortable_fields: { fields: [redoslijed, naslov], default: { field: redoslijed } }
+    fields:
+      - { name: naslov, label: Naslov prijavnice, widget: string }
+      - name: sakrament
+        label: Sakrament (gumb se prikazuje kod njega)
+        widget: relation
+        collection: sakramenti
+        value_field: '{{slug}}'
+        search_fields: [naziv]
+        display_fields: [naziv]
+      - { name: gumb, label: Tekst na gumbu, widget: string, required: false, default: 'Ispunite prijavnicu' }
+      - { name: redoslijed, label: Redoslijed, widget: number, default: 10 }
+      - { name: aktivna, label: Prijave su otvorene, widget: boolean, default: true, hint: 'Isključite kada su upisi završeni. Gumb tada pokazuje poruku ispod.' }
+      - { name: poruka_zatvoreno, label: Poruka kada prijave nisu otvorene, widget: text, required: false }
+      - { name: uvod, label: Uvodni tekst, widget: text, required: false }
+      - { name: citat, label: Citat iz Svetoga pisma, widget: text, required: false }
+      - { name: izvor_citata, label: Izvor citata, widget: string, required: false }
+      - name: sekcije
+        label: Dijelovi prijavnice
+        label_singular: Dio
+        widget: list
+        summary: '{{naslov}}'
+        hint: 'Redoslijed dijelova i pitanja mijenjate povlačenjem.'
+        fields:
+          - { name: naslov, label: Naslov dijela, widget: string, hint: 'Npr. Kum ili kuma' }
+          - { name: opis, label: Objašnjenje ispod naslova, widget: text, required: false }
+          - name: polja
+            label: Pitanja
+            label_singular: Pitanje
+            widget: list
+            summary: '{{oznaka}} ({{vrsta}})'
+            fields:
+              - { name: oznaka, label: Pitanje ili naziv polja, widget: text }
+              - name: vrsta
+                label: Vrsta odgovora
+                widget: select
+                default: tekst
+                options:
+                  - { label: 'Kratki tekst', value: tekst }
+                  - { label: 'Dulji tekst (više redaka)', value: dugi_tekst }
+                  - { label: 'E-mail', value: email }
+                  - { label: 'Telefon', value: telefon }
+                  - { label: 'Datum', value: datum }
+                  - { label: 'Broj', value: broj }
+                  - { label: 'Padajući izbor', value: izbor }
+                  - { label: 'Jedan od ponuđenih (gumbi)', value: jedan_od }
+                  - { label: 'Kvačica (suglasnost, potvrda)', value: kvacica }
+                  - { label: 'Prilog (slika ili PDF)', value: datoteka }
+              - { name: obavezno, label: Obavezno, widget: boolean, default: false }
+              - name: sirina
+                label: Širina
+                widget: select
+                default: puna
+                options:
+                  - { label: 'Cijeli red', value: puna }
+                  - { label: 'Pola reda (dva polja u redu)', value: pola }
+              - { name: pomoc, label: Pomoćni tekst ispod polja, widget: string, required: false }
+              - { name: opcije, label: 'Ponuđeni odgovori (za izbor i gumbe)', label_singular: Odgovor, widget: list, required: false, field: { name: opcija, label: Odgovor, widget: string } }
+              - { name: ovisi_o, label: 'Prikaži samo ako je na pitanje…', widget: string, required: false, hint: 'Upišite točan tekst drugog pitanja, npr. Dijete je kršteno u našoj župi' }
+              - { name: ovisi_vrijednost, label: '…odgovoreno', widget: string, required: false, hint: 'Npr. Ne' }
+              - { name: kljuc, label: 'Kratki naziv u e-mailu (neobavezno)', widget: string, required: false, hint: 'Za duga pitanja, npr. suglasnost roditelja. Ako je prazno, napravi se iz pitanja.' }
+      - { name: zahvala_naslov, label: Naslov nakon slanja, widget: string, required: false, default: 'Hvala, prijava je poslana' }
+      - { name: zahvala, label: Poruka nakon slanja, widget: text, required: false }
+
   # ---------------------------------------------------------------- ZAJEDNICE
   - name: zajednice
     label: Zajednice i aktivnosti

@@ -7,6 +7,8 @@ import { postavke, telHref } from '../lib/sadrzaj';
 
 const p = await postavke();
 const sakramenti = (await getCollection('sakramenti')).sort((a, b) => a.data.redoslijed - b.data.redoslijed);
+const prijavnice = await getCollection('prijavnice');
+const prijavnicaZa = (id: string) => prijavnice.filter((pr) => pr.data.sakrament === id).sort((a, b) => a.data.redoslijed - b.data.redoslijed);
 const sadrzaji = await Promise.all(sakramenti.map(async (s) => ({ s, Content: (await render(s)).Content })));
 ---
 <Osnova naslov="Sakramenti" opis="Što je potrebno za krštenje, prvu pričest, krizmu, vjenčanje i bolesničko pomazanje.">
@@ -24,6 +26,7 @@ const sadrzaji = await Promise.all(sakramenti.map(async (s) => ({ s, Content: (a
             <span>
               <span class="block font-serif text-2xl font-semibold">{s.data.naziv}</span>
               {s.data.rok && <span class="mt-1 block text-[0.95rem] text-siva">Prijava: {s.data.rok}</span>}
+              {prijavnicaZa(s.id).some((pr) => pr.data.aktivna) && <span class="oznaka mt-2">Prijava putem interneta</span>}
             </span>
             <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-akcent-blijedi text-akcent transition-transform group-open:rotate-180"><Ikona ime="dolje" /></span>
           </summary>
@@ -39,6 +42,13 @@ const sadrzaji = await Promise.all(sakramenti.map(async (s) => ({ s, Content: (a
               <div class="proza mt-4"><Content /></div>
             </div>
             <div class="space-y-5">
+              {prijavnicaZa(s.id).map((pr) => (
+                <div class="rounded-xl border-2 border-akcent bg-akcent-blijedi p-5">
+                  <h3 class="text-lg">Prijava putem interneta</h3>
+                  <p class="mt-2">{pr.data.aktivna ? 'Prijavnicu možete ispuniti ovdje, a ona stiže izravno u župni ured.' : (pr.data.poruka_zatvoreno || 'Prijave trenutno nisu otvorene.')}</p>
+                  {pr.data.aktivna && <a href={`/prijava/${pr.id}/`} class="gumb mt-4 w-full sm:w-auto"><Ikona ime="dokument" /> {pr.data.gumb}</a>}
+                </div>
+              ))}
               {s.data.dokumenti.length > 0 && (
                 <div class="rounded-xl bg-zlatna-blijeda p-5">
                   <h3 class="text-lg">Potrebni dokumenti</h3>

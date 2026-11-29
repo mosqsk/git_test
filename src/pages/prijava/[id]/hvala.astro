@@ -1,0 +1,33 @@
+---
+import { getCollection } from 'astro:content';
+import Osnova from '../../../layouts/Osnova.astro';
+import Ikona from '../../../components/Ikona.astro';
+import { postavke, telHref } from '../../../lib/sadrzaj';
+
+export async function getStaticPaths() {
+  return (await getCollection('prijavnice')).map((prijavnica) => ({ params: { id: prijavnica.id }, props: { prijavnica } }));
+}
+const { prijavnica } = Astro.props;
+const d = prijavnica.data;
+const p = await postavke();
+---
+<Osnova naslov={d.zahvala_naslov} opis={d.zahvala || d.zahvala_naslov}>
+  <section class="omot py-16">
+    <div class="kartica mx-auto max-w-2xl text-center">
+      <span class="mx-auto grid h-16 w-16 place-items-center rounded-full bg-akcent-blijedi text-akcent"><Ikona ime="kvacica" class="h-8 w-8" /></span>
+      <h1 class="mt-5 text-3xl sm:text-4xl">{d.zahvala_naslov}</h1>
+      {d.zahvala && <p class="mx-auto mt-4 max-w-[52ch] text-lg">{d.zahvala}</p>}
+      {d.citat && (
+        <figure class="mx-auto mt-6 max-w-[52ch]">
+          <blockquote class="font-serif text-lg italic text-siva">„{d.citat}”</blockquote>
+          {d.izvor_citata && <figcaption class="mt-1 text-[0.95rem] font-semibold text-siva">{d.izvor_citata}</figcaption>}
+        </figure>
+      )}
+      <div class="mt-8 flex flex-wrap justify-center gap-3">
+        <a href="/sakramenti/" class="gumb-obrub">Natrag na sakramente</a>
+        <a href="/" class="gumb">Naslovnica</a>
+      </div>
+      {p.telefon && <p class="mt-6 text-siva">Župni ured: <a href={telHref(p.telefon)} class="font-semibold">{p.telefon}</a></p>}
+    </div>
+  </section>
+</Osnova>

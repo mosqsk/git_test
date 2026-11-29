@@ -1,0 +1,83 @@
+naslov: Prijavnica za prvu svetu pričest
+sakrament: prva-pricest
+gumb: Ispunite prijavnicu za prvu pričest
+redoslijed: 1
+aktivna: true
+poruka_zatvoreno: Prijave za prvu pričest trenutno nisu otvorene. Javite se, molimo, župniku osobno ili telefonom.
+uvod: >-
+  Dragi roditelji, radujemo se što želite da vaše dijete upozna Isusa i primi ga
+  u prvoj svetoj pričesti. Ispunite prijavnicu u miru, s djetetom uz sebe. Polja
+  označena zvjezdicom su obavezna. Prijavnica stiže izravno u župni ured, a
+  župnik će vam se javiti.
+citat: Ja sam kruh živi koji je s neba sišao. Tko jede od ovoga kruha, živjet će uvijeke.
+izvor_citata: Iv 6,51
+sekcije:
+  - naslov: Dijete
+    opis: ''
+    polja:
+      - { oznaka: Ime, vrsta: tekst, obavezno: true, sirina: pola }
+      - { oznaka: Prezime, vrsta: tekst, obavezno: true, sirina: pola }
+      - { oznaka: Datum rođenja, vrsta: datum, obavezno: true, sirina: pola }
+      - { oznaka: Mjesto rođenja, vrsta: tekst, obavezno: true, sirina: pola }
+      - { oznaka: Ulica i kućni broj, vrsta: tekst, obavezno: true, sirina: pola }
+      - { oznaka: Mjesto stanovanja, vrsta: tekst, obavezno: true, sirina: pola, pomoc: 'Npr. Sunja, Staza, Bobovac' }
+      - { oznaka: Škola, vrsta: tekst, obavezno: true, sirina: pola }
+      - oznaka: Razred
+        vrsta: izbor
+        obavezno: true
+        sirina: pola
+        opcije: [2. razred, 3. razred, Stariji razred]
+  - naslov: Krštenje
+    opis: Krštenje i prvu pričest upisujemo u crkvene knjige, zato nam trebaju točni podaci.
+    polja:
+      - oznaka: Dijete je kršteno u našoj župi
+        vrsta: jedan_od
+        obavezno: true
+        opcije: [Da, Ne]
+      - { oznaka: Župa krštenja, vrsta: tekst, obavezno: true, sirina: pola, ovisi_o: Dijete je kršteno u našoj župi, ovisi_vrijednost: Ne }
+      - { oznaka: Datum krštenja, vrsta: datum, obavezno: false, sirina: pola, ovisi_o: Dijete je kršteno u našoj župi, ovisi_vrijednost: Ne }
+      - oznaka: Krsni list ili potvrda o krštenju
+        vrsta: datoteka
+        obavezno: false
+        ovisi_o: Dijete je kršteno u našoj župi
+        ovisi_vrijednost: Ne
+        pomoc: Ako dijete nije kršteno u našoj župi. Možete priložiti sliku ili PDF, ili potvrdu donijeti u župni ured.
+  - naslov: Roditelji ili skrbnici
+    opis: ''
+    polja:
+      - { oznaka: Ime i prezime oca, vrsta: tekst, obavezno: true, sirina: pola }
+      - { oznaka: Ime i prezime majke, vrsta: tekst, obavezno: true, sirina: pola, pomoc: 'S djevojačkim prezimenom, npr. Ana Horvat rođ. Kovač' }
+      - { oznaka: Mobitel roditelja, vrsta: telefon, obavezno: true, sirina: pola }
+      - { oznaka: E-mail roditelja, vrsta: email, obavezno: true, sirina: pola, pomoc: Na ovu adresu stižu obavijesti o pripravi. }
+  - naslov: Vjeronauk i napomena
+    opis: ''
+    polja:
+      - oznaka: Pohađa školski vjeronauk
+        vrsta: jedan_od
+        obavezno: true
+        opcije: [Da, Ne]
+      - { oznaka: Poruka župniku, vrsta: dugi_tekst, obavezno: false, pomoc: Sve što biste nam htjeli reći ili pitati. }
+  - naslov: Suglasnost roditelja
+    opis: ''
+    polja:
+      - kljuc: suglasnost roditelja
+        oznaka: >-
+          Kao roditelj (skrbnik) suglasan sam da moje dijete pristupi pripravi za
+          prvu svetu ispovijed i prvu svetu pričest. Dovodit ću ga na župni
+          vjeronauk i nedjeljnu svetu misu i moliti s njim kod kuće.
+        vrsta: kvacica
+        obavezno: true
+      - { oznaka: Ime i prezime roditelja koji ispunjava prijavu, vrsta: tekst, obavezno: true, sirina: pola }
+      - kljuc: privola za osobne podatke
+        oznaka: >-
+          Suglasan sam da župa prikupi i čuva ove podatke samo radi priprave i
+          upisa sakramenta u crkvene knjige, u skladu s Općom uredbom o zaštiti
+          podataka i Općom odlukom HBK o zaštiti osobnih podataka.
+        vrsta: kvacica
+        obavezno: true
+zahvala_naslov: Hvala, prijava je stigla u župni ured
+zahvala: >-
+  Primili smo vašu prijavnicu za prvu svetu pričest. Župnik će vam se javiti
+  o početku vjeronauka i susreta za roditelje. Ako želite nešto dodati ili
+  ispraviti, slobodno nazovite župni ured. Neka vaše dijete u ovim godinama
+  priprave sve više zavoli Isusa, a vi s njim.
