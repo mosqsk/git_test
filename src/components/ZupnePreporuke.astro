@@ -1,0 +1,128 @@
+---
+// Župne preporuke: vodoravni klizač kartica s poveznicama na vanjske stranice.
+// Radi i bez JavaScripta (prstom ili kotačićem); strelice su dodatak.
+import { getEntry } from 'astro:content';
+import Ikona from './Ikona.astro';
+
+const unos = await getEntry('preporuke', 'preporuke');
+const d = unos?.data;
+const stavke = (d?.stavke ?? []).filter((s) => s.naziv && s.poveznica);
+
+const boje: Record<string, string> = {
+  bordo: 'linear-gradient(135deg, #7a1f2b, #4a121a)',
+  zlatna: 'linear-gradient(135deg, #b8933a, #8a6a22)',
+  plava: 'linear-gradient(135deg, #2c4a6e, #1b2f47)',
+  zelena: 'linear-gradient(135deg, #2f6b3a, #1d4524)',
+};
+const domena = (url: string) => {
+  try { return new URL(url).hostname.replace(/^www\./, ''); } catch { return url; }
+};
+---
+{d?.prikazi && stavke.length > 0 && (
+  <section class="omot py-12" aria-labelledby="preporuke-naslov" data-preporuke>
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="nadnaslov">Za čitanje i molitvu</p>
+        <h2 id="preporuke-naslov" class="mt-1 text-3xl sm:text-4xl">{d.naslov}</h2>
+        {d.uvod && <p class="mt-3 max-w-2xl text-siva">{d.uvod}</p>}
+      </div>
+      <div class="hidden gap-2 sm:flex" data-strelice hidden>
+        <button type="button" class="strelica-preporuke" data-smjer="-1" aria-label="Prethodne preporuke"><Ikona ime="lijevo" class="h-6 w-6" /></button>
+        <button type="button" class="strelica-preporuke" data-smjer="1" aria-label="Sljedeće preporuke"><Ikona ime="desno" class="h-6 w-6" /></button>
+      </div>
+    </div>
+
+    <ul class="preporuke-traka mt-8" data-traka tabindex="0" aria-label={d.naslov}>
+      {stavke.map((s) => (
+        <li class="preporuke-stavka">
+          <a href={s.poveznica} target="_blank" rel="noopener noreferrer"
+            class="group flex h-full flex-col overflow-hidden rounded-2xl border border-crta bg-povrsina text-tinta no-underline shadow-[0_6px_24px_rgba(34,28,24,0.07)] transition-shadow hover:text-tinta hover:shadow-[0_10px_30px_rgba(34,28,24,0.13)]">
+            {s.slika ? (
+              <span class="block aspect-[3/2] overflow-hidden bg-zlatna-blijeda">
+                <img src={s.slika} alt="" loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]" />
+              </span>
+            ) : (
+              <span class="relative grid aspect-[3/2] place-items-center overflow-hidden px-6 text-center text-white" style={`background:${boje[s.boja]}`}>
+                <img src="/logo/zupa-znak-bijeli.svg" alt="" class="pointer-events-none absolute -right-6 -bottom-8 h-48 w-48 opacity-10" />
+                <span>
+                  <span class="block font-serif text-2xl font-semibold leading-tight sm:text-[1.7rem]">{s.naziv}</span>
+                  <span class="mt-2 block text-sm tracking-[0.12em] text-white/75 uppercase">{domena(s.poveznica)}</span>
+                </span>
+              </span>
+            )}
+            <span class="flex flex-1 flex-col p-5 sm:p-6">
+              <span class="block font-serif text-xl font-semibold group-hover:text-akcent">{s.naziv}</span>
+              {s.opis && <span class="mt-2 block text-[0.95rem] text-siva">{s.opis}</span>}
+              <span class="mt-auto inline-flex items-center gap-2 pt-4 text-[0.95rem] font-semibold text-akcent">
+                Posjeti stranicu <Ikona ime="strelica" class="h-4 w-4" />
+                <span class="sr-only">(otvara se u novom prozoru)</span>
+              </span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}
+
+<style>
+  .preporuke-traka {
+    display: flex;
+    gap: 1.25rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 0.25rem;
+    padding: 0.25rem 0.25rem 1.5rem;
+    margin-inline: -0.25rem;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+  .preporuke-traka::-webkit-scrollbar { display: none; }
+  .preporuke-stavka {
+    flex: 0 0 82%;
+    scroll-snap-align: start;
+  }
+  @media (min-width: 640px) { .preporuke-stavka { flex-basis: calc((100% - 1.25rem) / 2); } }
+  @media (min-width: 1024px) { .preporuke-stavka { flex-basis: calc((100% - 2.5rem) / 3); } }
+  .strelica-preporuke {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 0.75rem;
+    background: var(--color-zlatna);
+    color: #fff;
+    cursor: pointer;
+    transition: background-color 0.15s, opacity 0.15s;
+  }
+  .strelica-preporuke:hover { background: #8a6a22; }
+  .strelica-preporuke:disabled { opacity: 0.35; cursor: default; }
+  @media print { [data-preporuke] { display: none; } }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-preporuke]').forEach((odjeljak) => {
+    const traka = odjeljak.querySelector<HTMLElement>('[data-traka]');
+    const strelice = odjeljak.querySelector<HTMLElement>('[data-strelice]');
+    if (!traka || !strelice) return;
+    const [natrag, naprijed] = strelice.querySelectorAll<HTMLButtonElement>('button');
+    const smanjeno = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const osvjezi = () => {
+      const visak = traka.scrollWidth - traka.clientWidth;
+      strelice.hidden = visak <= 8;
+      natrag.disabled = traka.scrollLeft <= 8;
+      naprijed.disabled = traka.scrollLeft >= visak - 8;
+    };
+    strelice.querySelectorAll<HTMLButtonElement>('button').forEach((b) =>
+      b.addEventListener('click', () => {
+        const kartica = traka.querySelector<HTMLElement>('li');
+        const korak = kartica ? kartica.offsetWidth + 20 : traka.clientWidth;
+        traka.scrollBy({ left: Number(b.dataset.smjer) * korak, behavior: smanjeno ? 'auto' : 'smooth' });
+      }),
+    );
+    traka.addEventListener('scroll', osvjezi, { passive: true });
+    addEventListener('resize', osvjezi);
+    osvjezi();
+  });
+</script>

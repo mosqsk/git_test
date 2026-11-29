@@ -5,6 +5,7 @@ import Ispovijed from '../components/Ispovijed.astro';
 import ObavijestKartica from '../components/ObavijestKartica.astro';
 import DogadajStavka from '../components/DogadajStavka.astro';
 import Ikona from '../components/Ikona.astro';
+import ZupnePreporuke from '../components/ZupnePreporuke.astro';
 import { postavke, obavijesti, listici, dogadaji, telHref } from '../lib/sadrzaj';
 import { datumKratki, datumDugi, vrijeme, zidno, isoDan, velikoSlovo } from '../lib/datum';
 
@@ -137,4 +138,7 @@ const brzePoveznice = [
       ))}
     </ul>
   </section>
+
+  <!-- Župne preporuke (uređuje se u /admin → Župne preporuke) -->
+  <ZupnePreporuke />
 </Osnova>
