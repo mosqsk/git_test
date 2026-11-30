@@ -1,112 +1,63 @@
-# Mrežna stranica župe
+# Parish website template
 
-Brza, jednostavna stranica župe koju župnik ili tajnica mogu svakodnevno uređivati **bez programiranja**, preko sučelja na adresi `/admin`.
+A fast, simple website for a Catholic parish that the parish priest or the office secretary can update every day **without programming**, through an editing screen at `/admin`.
 
-- **Astro** (statička stranica) + **Tailwind CSS**
-- **Sveltia CMS** (kompatibilan s Decap CMS-om) za uređivanje sadržaja
-- Sadržaj se čuva kao obične datoteke (Markdown/YAML) u ovom repozitoriju
-- Hosting: **Netlify** ili **Cloudflare Pages**; stranica se sama objavi nakon svake izmjene (1–2 minute)
+This repository is the live site of **Župa sv. Marije Magdalene, Sunja** (Sisačka biskupija), at <https://zupa-sv-marije-magdalene.netlify.app>. It is also built so that it can be copied for another parish: everything parish-specific lives in content files, a few images and one CMS setting, and [docs/new-parish.md](docs/new-parish.md) lists every one of them.
 
-> Sav primjerni sadržaj označen je s **[PRIMJER]**. Zamijenite ga pravim podacima prije objave.
+The site itself is in Croatian. These docs are in English, except the editor guide, which is written for parish staff in Croatian.
 
----
+## Documentation
 
-## Što stranica sadrži
-
-| Stranica | Adresa | Što prikazuje |
+| Document | For whom | What it covers |
 | --- | --- | --- |
-| Naslovnica | `/` | Raspored misa s oznakom **Danas**, ispovijed, kontakt, liturgijski dan i boja, sljedeći događaj, 4 zadnje obavijesti, aktualni listić |
-| Župne obavijesti | `/obavijesti/` | Sve obavijesti s **pretragom** i filtrom po temi, dijeljenje i ispis |
-| Tjedni listići | `/listici/` | Arhiva po godinama, misne nakane po danima, PDF prilog |
-| Kalendar | `/kalendar/` | Mjesečni kalendar događanja + pretplata na mobitelu (`/kalendar.ics`) |
-| Sakramenti | `/sakramenti/` | Krštenje, prva pričest, krizma, vjenčanje, bolesničko pomazanje: upute i dokumenti |
-| Zajednice i aktivnosti | `/zajednice/` | Zborovi, ministranti, čitači, Caritas, molitvene zajednice, vjeronauk |
-| O župi | `/o-zupi/` | Povijest, zaštitnik, sadašnji i prijašnji svećenici, galerija |
-| Kontakt i ured | `/kontakt/` | Adresa, karta (OpenStreetMap), telefon, e-mail, radno vrijeme, IBAN s gumbom **Kopiraj** |
-| RSS | `/rss.xml` | Obavijesti za čitače vijesti |
+| [docs/uredivanje.md](docs/uredivanje.md) | Parish priest, secretary (HR) | Day-to-day editing in `/admin`: announcements, weekly bulletin, events, mass times, photos, sign-up forms |
+| [docs/architecture.md](docs/architecture.md) | Technical person | Stack, folder layout, content collections, how each feature works (time zones, forms + Word file, print bulletin, carousel, hero photo, payment barcode, liturgical calendar, logo and diocese crest) |
+| [docs/new-parish.md](docs/new-parish.md) | Whoever sets up a new parish | Step-by-step checklist of every value and file to change, plus the hosting and CMS setup |
+| [docs/hosting-and-domain.md](docs/hosting-and-domain.md) | Parish + technical person | Going to production: Netlify costs and limits, moving to Cloudflare or another host, own domain, who can log in to `/admin` |
 
-Liturgijski dan, oznaka „Danas” i skrivanje prošlih događaja računaju se u pregledniku po hrvatskom vremenu, pa su uvijek točni i bez ponovne objave.
+## What is used
 
----
+| Part | Tool | Why |
+| --- | --- | --- |
+| Site generator | [Astro 7](https://astro.build) (static output) | Plain HTML pages, very fast, cheap to host, no server or database to look after |
+| Styling | [Tailwind CSS 4](https://tailwindcss.com) via `@tailwindcss/vite` | Colours and fonts in one file (`src/styles/global.css`) |
+| Fonts | Lora (headings) and Source Sans 3 (text), self-hosted via `@fontsource-variable` | No Google Fonts requests, full Croatian character set |
+| Content editing | [Sveltia CMS 5](https://github.com/sveltia/sveltia-cms) at `/admin`, GitHub backend, branch `main` | Free, Git-based (content is plain Markdown/YAML in this repo), works on a phone, resizes photos to WebP on upload |
+| Hosting | [Netlify](https://www.netlify.com), builds on every push to `main` | Free tier, automatic HTTPS, form handling built in, GitHub login for `/admin` |
+| Forms | Netlify Forms + a Word (.docx) file made in the visitor's browser with [`docx`](https://www.npmjs.com/package/docx) | First Communion and Confirmation sign-ups arrive by e-mail with a ready Word document attached, no extra server code |
+| Map | [Leaflet](https://leafletjs.com) + OpenStreetMap | Free, no API key |
+| Barcodes | [`bwip-js`](https://www.npmjs.com/package/bwip-js) | HUB3 payment barcode (Croatian mobile banking) and QR codes on the printed bulletin, made at build time |
+| Feeds | `@astrojs/rss`, `@astrojs/sitemap`, a hand-written `.ics` calendar feed | Announcements in RSS, calendar subscription on phones, sitemap for search engines |
 
-## Svakodnevno uređivanje (za župnika i tajnicu)
+## Pages
 
-1. Otvorite `https://VASA-STRANICA/admin/` i kliknite **Prijava s GitHubom** (Sign in with GitHub).
-2. Lijevo odaberite što uređujete.
+| Page | Address |
+| --- | --- |
+| Naslovnica (home) | `/` |
+| Župne obavijesti (announcements) | `/obavijesti/` |
+| Tjedni listići (weekly bulletin), print version | `/listici/`, `/listici/<datum>/ispis/` |
+| Kalendar (+ subscription feed) | `/kalendar/`, `/kalendar.ics` |
+| Sakramenti | `/sakramenti/` |
+| Prijavnice (sign-up forms) | `/prijava/prva-pricest/`, `/prijava/krizma/` |
+| Zajednice i aktivnosti | `/zajednice/` |
+| O župi | `/o-zupi/` |
+| Kontakt i ured | `/kontakt/` |
+| RSS | `/rss.xml` |
+| Editing screen | `/admin/` |
 
-### Objaviti obavijest (2 minute)
-1. **Obavijesti → Novo** (New).
-2. Upišite **Naslov**, **Kratki sažetak** (jedna-dvije rečenice) i po želji tekst i sliku.
-3. Uključite **Istakni na naslovnici** ako je važno.
-4. Kliknite **Spremi** (Save). Za 1–2 minute obavijest je na stranici.
+## Running it locally
 
-### Novi tjedni listić
-1. **Tjedni listići → Novo**.
-2. Upišite naziv nedjelje, datume tjedna, dodajte **Misne nakane** (dan, vrijeme, nakana) i obavijesti u tjednu.
-3. Po želji priložite PDF listića. Spremite.
-
-Savjet: otvorite prošlotjedni listić, i u izborniku odaberite **Dupliciraj** (Duplicate). Promijenite samo datume i nakane.
-
-### Događaj u kalendaru
-**Događaji (kalendar) → Novo**: naziv, početak, (završetak), mjesto. Događaj se sam pojavi na naslovnici i u kalendaru, a nestane kad prođe.
-
-### Promijeniti raspored misa, kontakt ili IBAN
-**Postavke župe → Podaci o župi, mise i kontakt**. Promjena vrijedi na svim stranicama odjednom.
-Kod rasporeda misa označite **Dane na koje vrijedi** da bi oznaka „Danas” radila.
-
-### Slike
-Slike se pri učitavanju **automatski smanjuju** (najviše 1600 px) i pretvaraju u WebP, pa se mogu slati izravno s mobitela.
-
-Jezik sučelja: Sveltia CMS prati jezik preglednika. Ako se ne prikaže hrvatski, promijenite ga u postavkama sučelja (ikona korisnika → Settings → Language).
-
----
-
-## Hosting i prijava urednika
-
-Potrebno je jednom postaviti. Odaberite **A (Netlify, najjednostavnije)** ili **B (Cloudflare Pages)**.
-
-### A) Netlify
-1. Na [netlify.com](https://www.netlify.com) se prijavite GitHub računom.
-2. **Add new site → Import an existing project → GitHub** → odaberite ovaj repozitorij.
-   Postavke gradnje upisane su u `netlify.toml` (naredba `npm run build`, mapa `dist`). Kliknite **Deploy**.
-3. **Prijava u /admin preko GitHuba**:
-   - Na GitHubu: **Settings → Developer settings → OAuth Apps → New OAuth App**.
-     - *Homepage URL*: adresa vaše stranice (`https://zupa-sv-marije-magdalene.netlify.app`)
-     - *Authorization callback URL*: `https://api.netlify.com/auth/done`
-   - Kopirajte **Client ID** i stvorite **Client secret**.
-   - Na Netlifyju: **Site configuration → Access & security → OAuth → Install provider → GitHub**, zalijepite ID i secret.
-4. U `public/admin/config.yml` već su upisani `repo: mosqsk/git_test`, `branch: main` i `site_url` (adresa stranice). Ako se repozitorij ili adresa promijene, ažurirajte ih ondje.
-5. Varijablu `SITE_URL` **ne treba** postavljati: Netlify sam daje adresu stranice. Potrebna je tek kada dodate vlastitu domenu (vidi niže).
-
-### B) Cloudflare Pages
-1. Na [dash.cloudflare.com](https://dash.cloudflare.com): **Workers & Pages → Create → Pages → Connect to Git** → odaberite repozitorij.
-   - Framework preset: **Astro**, build command `npm run build`, output `dist`.
-   - Environment variable: `NODE_VERSION = 22`, `SITE_URL = https://vasa-adresa`.
-2. Za prijavu urednika postavite besplatni [Sveltia CMS Authenticator](https://github.com/sveltia/sveltia-cms-auth) (gumb **Deploy to Cloudflare Workers** u njegovim uputama) i GitHub OAuth App s callback adresom `https://<vaš-worker>.workers.dev/callback`.
-3. U `public/admin/config.yml` odkomentirajte `base_url:` i upišite adresu workera.
-
-### Tko smije uređivati
-Urednik treba GitHub račun koji je dodan kao **suradnik (collaborator)** na repozitorij: GitHub → repozitorij → **Settings → Collaborators → Add people**.
-
-### Vlastita domena
-U Netlifyju ili Cloudflareu dodajte domenu (npr. `zupa-sunja.hr`) pod **Domains** i slijedite upute za DNS. Zatim novu adresu upišite u `site_url` u `public/admin/config.yml` i postavite varijablu okoline `SITE_URL` na istu adresu.
-
----
-
-## Za tehničku osobu
+Needs Node.js 22 (see `.nvmrc`).
 
 ```bash
 npm install
-npm run dev      # lokalno na http://localhost:4321
-npm run build    # gradnja u mapu dist/
+npm run dev      # http://localhost:4321
+npm run build    # static site in dist/
+npm run check    # type and content-schema check
 ```
 
-- Sadržaj: `src/content/` (obavijesti, listići, događaji, sakramenti, zajednice, svećenici, stranice, postavke)
-- Sheme sadržaja: `src/content.config.ts`
-- Stranice: `src/pages/`, zajednički dijelovi: `src/components/`, izgled: `src/styles/global.css`
-- Postavke uređivača: `public/admin/config.yml`
-- Liturgijski kalendar (vrijeme, boja, veći blagdani): `src/scripts/liturgija.ts`
-- Datumi se upisuju kao hrvatsko vrijeme (`2026-12-03T18:00`); gradnja radi u UTC-u da se sati ne pomiču.
-- Lokalno uređivanje bez prijave: otvorite `http://localhost:4321/admin/` u Chromeu/Edgeu i odaberite **Radi s lokalnim repozitorijem** (Work with Local Repository).
+To edit content locally without logging in, open `http://localhost:4321/admin/` in Chrome or Edge and choose **Work with Local Repository**.
 
-Inspiracija za strukturu: sagud.xyz, sveti-ivan.hr, zupa-svete-obitelji.hr. Dizajn, tekstovi i slike su izvorni.
+## Credits
+
+Structure inspired by sagud.xyz, sveti-ivan.hr and zupa-svete-obitelji.hr. Design, texts and images are original. The diocese crest is the diocese's own image and is used unchanged.
